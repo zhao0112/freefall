@@ -152,6 +152,13 @@ struct SettingsView: View {
         }
     }
 
+    static let liveModelPresets: [(spec: String, title: String)] = [
+        ("minicpm:minicpm-o5-realtime", "MiniCPM-o 5.5 (ModelBest)"),
+        ("gemini-live:gemini-live-1", "Gemini Live 1 (Google)"),
+        ("gemini-duplex:gemini-live-duplex-1", "Gemini Duplex (Google)"),
+        ("openai-realtime:gpt-realtime-2.1", "GPT Realtime 2.1 (OpenAI)"),
+    ]
+
     var brainSection: some View {
         Section(header: FormHeader("Brain")) {
             LabeledContent("Brain") {
@@ -186,9 +193,26 @@ struct SettingsView: View {
             }
             ModelPicksNote(provider: state.provider, model: state.model)
             LabeledContent("Live model") {
-                TextField("minicpm:minicpm-o5-realtime", text: $state.liveProvider)
-                    .font(T.mono).textFieldStyle(.roundedBorder).frame(width: 248)
-                    .onSubmit { state.brainSettingsChanged() }
+                VStack(alignment: .trailing, spacing: 6) {
+                    Picker("", selection: Binding(get: {
+                        let current = LiveProviders.forApp(state.liveProvider)
+                        return Self.liveModelPresets.contains(where: { $0.spec == current }) ? current : "__custom__"
+                    }, set: { chosen in
+                        guard chosen != "__custom__" else { return }
+                        state.liveProvider = chosen
+                        state.brainSettingsChanged()
+                    })) {
+                        ForEach(Self.liveModelPresets, id: \.spec) { preset in
+                            Text(preset.title).tag(preset.spec)
+                        }
+                        Text("Custom…").tag("__custom__")
+                    }
+                    .labelsHidden()
+                    .frame(width: 248)
+                    TextField("minicpm:minicpm-o5-realtime", text: $state.liveProvider)
+                        .font(T.mono).textFieldStyle(.roundedBorder).frame(width: 248)
+                        .onSubmit { state.brainSettingsChanged() }
+                }
             }
             ChatGPTPlanRow(state: state)
         }

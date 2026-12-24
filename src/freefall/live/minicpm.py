@@ -66,6 +66,7 @@ DEFAULT_BASE_URL = "https://api.modelbest.cn/v1"
 IN_RATE = 16_000
 OUT_RATE = 24_000
 DEFAULT_UNIT_S = 1.0
+DEFAULT_FIRST_UNIT_COALESCE_S = 0.08
 MAX_AUDIO_BUFFER_S = 4.0
 
 
@@ -161,8 +162,20 @@ def validate_16k_mono_wav(wav_bytes: bytes) -> bool:
         return False
 
 
+def make_synthetic_tts_wav(duration_s: float = 0.5) -> bytes:
+    """Build a deterministic 16 kHz mono RIFF WAV fallback accepted by o5_v5."""
+    frames = max(160, int(round(IN_RATE * duration_s)))
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(IN_RATE)
+        wf.writeframes(bytes(frames * 2))
+    return buf.getvalue()
+
+
 def load_or_make_tts_wav(tts_wav_path: str | None = None, cache_dir: str | None = None) -> str | None:
-    """Return Base64 of a 16 kHz mono WAV reference voice, or None if unavailable."""
+    """Return Base64 of a 16 kHz mono WAV reference voice, or None if disabled."""
     candidate = tts_wav_path or os.environ.get("MINICPM_TTS_WAV", "").strip()
     if candidate:
         p = Path(candidate).expanduser()
@@ -200,8 +213,10 @@ def load_or_make_tts_wav(tts_wav_path: str | None = None, cache_dir: str | None 
             if validate_16k_mono_wav(data):
                 return base64.b64encode(data).decode("ascii")
         except Exception:
-            return None
-    return None
+            pass
+    # Empirically verified in Milestone 2: o5_v5 accepts synthetic 16 kHz mono WAV
+    # and synthesizes normal 24 kHz speech audio even when /usr/bin/say is absent.
+    return base64.b64encode(make_synthetic_tts_wav()).decode("ascii")
 
 
 def build_session_init_frame(
@@ -278,10 +293,11 @@ def usage_from(u: dict[str, Any]) -> Usage:
 
 class MiniCPMRealtimeBackend:
     max_fps = 1.0
+    burst_fps = 2.0
     audio_rate = IN_RATE
     prefers_crops = False  # video stream expects whole screen frames
     full_duplex = True
-    local_barge_in = False
+    local_barge_in = True
 
     def __init__(
         self,
@@ -290,7 +306,8 @@ class MiniCPMRealtimeBackend:
         api_key: str | None,
         base_url: str = DEFAULT_BASE_URL,
         mode: str = "video",
-        unit_s: float = DEFAULT_UNIT_S,
+        unit_s: float | None = None,
+        first_unit_coalesce_s: float | None = None,
         speak: bool = False,
         tts_wav_b64: str | None = None,
         tts_wav_path: str | None = None,
@@ -310,7 +327,19 @@ class MiniCPMRealtimeBackend:
         self._key = api_key.strip()
         self.mode = mode
         self.url = build_realtime_url(base_url, self.model, mode=mode)
-        self.unit_s = max(0.05, float(unit_s))
+        if unit_s is None:
+            env_unit = os.environ.get("MINICPM_UNIT_S", "").strip()
+            resolved_unit = float(env_unit) if env_unit else DEFAULT_UNIT_S
+        else:
+            resolved_unit = float(unit_s)
+        self.unit_s = max(0.05, resolved_unit)
+        if first_unit_coalesce_s is not None:
+            self._first_unit_coalesce_s = max(0.0, float(first_unit_coalesce_s))
+        else:
+            env_coal = os.environ.get("MINICPM_FIRST_UNIT_COALESCE_S", "").strip()
+            self._first_unit_coalesce_s = (
+                max(0.0, float(env_coal)) if env_coal else min(DEFAULT_FIRST_UNIT_COALESCE_S, self.unit_s * 0.5)
+            )
         self.speak = speak
         self._tts_wav_b64 = tts_wav_b64
         self._tts_wav_path = tts_wav_path
@@ -329,6 +358,7 @@ class MiniCPMRealtimeBackend:
         self._lock = asyncio.Lock()
         self._unit_task: asyncio.Task | None = None
         self._frame_ready = asyncio.Event()
+        self._audio_ready = asyncio.Event()
         self._audio_buf = bytearray()
         self._latest_frame_b64: str | None = None
         self._seq = 0
@@ -356,6 +386,7 @@ class MiniCPMRealtimeBackend:
         self._audio_buf.clear()
         self._latest_frame_b64 = None
         self._frame_ready.clear()
+        self._audio_ready.clear()
 
         tts_b64 = self._tts_wav_b64
         if tts_b64 is None and (self.speak or self._tts_wav_path or os.environ.get("MINICPM_TTS_WAV")):
@@ -463,6 +494,7 @@ class MiniCPMRealtimeBackend:
         max_bytes = int(IN_RATE * MAX_AUDIO_BUFFER_S) * 4
         if len(self._audio_buf) > max_bytes:
             del self._audio_buf[: len(self._audio_buf) - max_bytes]
+        self._audio_ready.set()
 
     async def send_frame(self, frame: Frame, note: str = "") -> bool:
         """Cache the latest downscaled screen JPEG for synchronized Unit delivery."""
@@ -482,15 +514,33 @@ class MiniCPMRealtimeBackend:
             # Drop stale pre-frame audio beyond one unit so audio and screen stay aligned.
             if len(self._audio_buf) > unit_bytes:
                 del self._audio_buf[: len(self._audio_buf) - unit_bytes]
+        if self._closed or self._ws is None:
+            return
+
+        # Audio-gated fast first Unit: avoid waiting a full 1.0 s once opening audio arrives,
+        # while never emitting an empty pre-audio Unit ahead of send_audio().
+        if not self._audio_buf:
+            with suppress(TimeoutError):
+                await asyncio.wait_for(self._audio_ready.wait(), timeout=self.unit_s)
+        if self._closed or self._ws is None:
+            return
+        if self._audio_buf and len(self._audio_buf) < unit_bytes and self._first_unit_coalesce_s > 0:
+            await asyncio.sleep(self._first_unit_coalesce_s)
+        if self._closed or self._ws is None:
+            return
 
         next_tick = self._clock()
+        first_unit = True
         while not self._closed and self._ws is not None:
-            next_tick += self.unit_s
-            delay = next_tick - self._clock()
-            if delay > 0:
-                await asyncio.sleep(delay)
+            if first_unit:
+                first_unit = False
             else:
-                next_tick = self._clock()
+                next_tick += self.unit_s
+                delay = next_tick - self._clock()
+                if delay > 0:
+                    await asyncio.sleep(delay)
+                else:
+                    next_tick = self._clock()
             if self._closed or self._ws is None:
                 return
 
@@ -529,12 +579,12 @@ class MiniCPMRealtimeBackend:
             except Exception:
                 return
 
-    async def send_text(self, text: str) -> None:
+    async def send_text(self, text: str) -> bool:
         """Inject external progress or notes mid-conversation via `input.standalone_event`."""
-        if not text or self._closed:
-            return
-        if self._o5_v5:
-            await self._send({"type": "input.standalone_event", "content": text})
+        if not text or self._closed or not self._o5_v5:
+            return False
+        await self._send({"type": "input.standalone_event", "content": text})
+        return True
 
     async def send_tool_result(self, call_id: str, name: str, result: dict) -> None:
         if not call_id or self._closed:
@@ -607,6 +657,23 @@ class MiniCPMRealtimeBackend:
                 pcm16 = normalize_out_audio(raw_audio, sr, fmt=fmt)
                 if pcm16:
                     out.append(LiveEvent("audio_out", audio=pcm16))
+            return out
+
+        if kind in ("response.think.begin", "response.think.delta", "response.think.end"):
+            out.append(
+                LiveEvent(
+                    "activity",
+                    who="agent",
+                    active=(kind != "response.think.end"),
+                    text=kind,
+                )
+            )
+            return out
+
+        if kind in ("response.tool_call.begin", "response.tool_call.delta"):
+            raw_id = ev.get("tool_call_id")
+            call_id = raw_id if isinstance(raw_id, str) else ""
+            out.append(LiveEvent("activity", who="agent", active=True, text=kind, call_id=call_id))
             return out
 
         if kind == "response.tool_call.done":
@@ -710,6 +777,7 @@ class MiniCPMRealtimeBackend:
     async def close(self) -> None:
         self._closed = True
         self._frame_ready.set()
+        self._audio_ready.set()
         if self._unit_task is not None:
             self._unit_task.cancel()
             await asyncio.gather(self._unit_task, return_exceptions=True)

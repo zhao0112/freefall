@@ -61,6 +61,8 @@ OUT_RATE = 24_000  # the agent's voice, PCM16 mono, to the client
 # the client starts playing a little after the audio arrives here.
 PLAYBACK_SLACK_S = 1.0
 NOT_PLAYING = float("-inf")
+BARGE_IN_CHUNKS = 2
+BARGE_IN_THRESHOLD = 0.03
 BARGED_IN = "stopped: the user started talking over you"
 HEARD_STOP = "refused: the user said stop; nothing runs until they ask again"
 
@@ -147,6 +149,10 @@ class LiveMetrics:
     interrupts: int = 0
     errors: list[str] = field(default_factory=list)
     speech_events: list[tuple[float, bool]] = field(default_factory=list)
+    first_audio_ms: float | None = None
+    first_action_ms: float | None = None
+    barge_in_flush_ms: float | None = None
+    dropped_text: int = 0
 
 
 def voiced(pcm: bytes, threshold: float = 0.01) -> bool:
@@ -269,6 +275,8 @@ class LiveAgent:
         busy_hold_s: float = 4.0,
         burst_s: float = 2.0,
         speak: bool = False,
+        barge_in_chunks: int = BARGE_IN_CHUNKS,
+        barge_in_threshold: float = BARGE_IN_THRESHOLD,
     ):
         self.s = session
         self.backend = backend
@@ -318,6 +326,10 @@ class LiveAgent:
         # Set by a spoken "stop" until the user speaks again: the agent's
         # voice is dropped and its tool calls (duplex ones come late) refused.
         self.heard_stop = False
+        self.barge_in_chunks = max(1, int(barge_in_chunks))
+        self.barge_in_threshold = float(barge_in_threshold)
+        self._barge_in_streak = 0
+        self._agent_active = False
 
     # ---------------------------------------------------------------- lifecycle
     async def start(self) -> None:
@@ -359,13 +371,30 @@ class LiveAgent:
 
     # ------------------------------------------------------------------- pumps
     async def _audio(self) -> None:
+        local_barge = self.duplex and getattr(self.backend, "local_barge_in", False)
         while True:
             pcm = await self.audio_q.get()
             if pcm is None:
                 return
             self.metrics.audio_s += len(pcm) / 2 / 24000
+            now = self.s.clock.now()
             if voiced(pcm):
-                self.last_voice_t = self.s.clock.now()
+                self.last_voice_t = now
+            if local_barge:
+                active_output = now < self.playing_until + PLAYBACK_SLACK_S or any(
+                    not t.done() for t in self._tool_tasks.values()
+                )
+                if active_output and voiced(pcm, threshold=self.barge_in_threshold):
+                    self._barge_in_streak += 1
+                    if self._barge_in_streak >= self.barge_in_chunks:
+                        self._barge_in_streak = 0
+                        self.user_text = ""
+                        self.heard_stop = False
+                        self.metrics.speech_events.append((now, True))
+                        await self._barge_in(onset_t=now)
+                        await self.s.emit("live.activity", who="user", active=True)
+                else:
+                    self._barge_in_streak = 0
             await self.backend.send_audio(pcm, 24000)
 
     def frame_gap(self) -> float:
@@ -504,9 +533,19 @@ class LiveAgent:
         elif ev.kind == "audio_out":
             if self.speak and not self.heard_stop:
                 now = s.clock.now()
+                if self.metrics.first_audio_ms is None and ev.audio and self.metrics.started_t > 0:
+                    self.metrics.first_audio_ms = round(max(0.0, (now - self.metrics.started_t) * 1000), 1)
                 self.playing_until = max(now, self.playing_until) + len(ev.audio) / 2 / OUT_RATE
                 await s.emit_media(3, ev.audio)
         elif ev.kind == "activity":
+            if ev.who == "agent":
+                self.trace.append(
+                    {"t": round(s.clock.now(), 3), "agent_activity": ev.text or ev.name or "active", "active": ev.active}
+                )
+                if ev.active != self._agent_active:
+                    self._agent_active = ev.active
+                    await s.emit("live.activity", who="agent", active=ev.active)
+                return
             self.metrics.speech_events.append((s.clock.now(), ev.active))
             self.trace.append({"t": round(s.clock.now(), 3), "vad": "start" if ev.active else "end"})
             if ev.active:
@@ -518,10 +557,14 @@ class LiveAgent:
         elif ev.kind == "interrupted":
             # Discard the partial reply before either turn_complete or the next reply arrives.
             self.agent_text = ""
+            self._agent_active = False
             self.playing_until = NOT_PLAYING
             self.metrics.interrupts += 1
+            if self.metrics.barge_in_flush_ms is None and self.last_voice_t > 0:
+                self.metrics.barge_in_flush_ms = round(max(0.0, (s.clock.now() - self.last_voice_t) * 1000), 1)
             await s.emit("live.activity", who="agent", active=False, interrupted=True)
         elif ev.kind == "turn_complete":
+            self._agent_active = False
             if self.agent_text.strip():
                 self.trace.append({"t": round(s.clock.now(), 3), "agent": self.agent_text[-200:]})
                 await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=True)
@@ -531,23 +574,29 @@ class LiveAgent:
         elif ev.kind == "error":
             self.metrics.errors.append(ev.text[:200])
 
-    async def _barge_in(self) -> None:
+    async def _barge_in(self, *, onset_t: float | None = None) -> None:
         """The user started talking on a full-duplex backend, which sends no
         `interrupted` and cancels nothing itself: tool calls still running
         stop before their next line and answer that the user talked over
         them, and while the agent's voice is still playing the client is
         told to drop it (`interrupted`), as the server does on other models."""
         s = self.s
+        cancelled_any = False
         for cid, task in list(self._tool_tasks.items()):
             if not task.done():
                 self._barged.add(cid)
                 task.cancel()
-        if s.clock.now() < self.playing_until + PLAYBACK_SLACK_S:
+                cancelled_any = True
+        was_playing = s.clock.now() < self.playing_until + PLAYBACK_SLACK_S
+        if was_playing or cancelled_any:
             self.playing_until = NOT_PLAYING
             self.agent_text = ""
+            self._agent_active = False
             self.metrics.interrupts += 1
             self.trace.append({"t": round(s.clock.now(), 3), "barge_in": True})
             await s.emit("live.activity", who="agent", active=False, interrupted=True)
+            if onset_t is not None and self.metrics.barge_in_flush_ms is None:
+                self.metrics.barge_in_flush_ms = round(max(0.0, (s.clock.now() - onset_t) * 1000), 1)
 
     async def _spoken_stop(self) -> None:
         """The user's whole utterance was a stop word ("stop", "arrête"...):
@@ -707,6 +756,11 @@ class LiveAgent:
                     status = out[-1] if out else "no result"
                     done.append(status)
                     self.last_act_t = self.s.clock.now()
+                    metrics = getattr(self, "metrics", None)
+                    if metrics is not None and metrics.first_action_ms is None and metrics.started_t > 0:
+                        metrics.first_action_ms = round(
+                            max(0.0, (self.last_act_t - metrics.started_t) * 1000), 1
+                        )
                     if act_failed(status):
                         if act_denied(status):
                             self.denials += 1
@@ -806,7 +860,12 @@ class LiveAgent:
             await asyncio.gather(job, return_exceptions=True)
         d = self.s.describe(self.s.tasks.get(task_id))
         note = (d.get("notes") or [""])[-1]
-        await self.backend.send_text(f"[Freefall note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500])
+        before_dropped = getattr(self.backend, "dropped_text", 0)
+        sent = await self.backend.send_text(
+            f"[Freefall note] Delegated task #{task_id} ended ({d['state']}): {note}"[:500]
+        )
+        if sent is False or getattr(self.backend, "dropped_text", 0) > before_dropped:
+            self.metrics.dropped_text += 1
 
     # ----------------------------------------------------------------- report
     def summary(self) -> dict[str, Any]:
@@ -824,5 +883,9 @@ class LiveAgent:
             "resolver": dict(self.resolver.stats),
             "decisions": m.decisions,
             "interrupts": m.interrupts,
+            "first_audio_ms": m.first_audio_ms,
+            "first_action_ms": m.first_action_ms,
+            "barge_in_flush_ms": m.barge_in_flush_ms,
+            "dropped_text": m.dropped_text,
             "errors": m.errors[-5:],
         }

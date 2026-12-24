@@ -77,6 +77,7 @@ class LiveEvent:
     args: dict[str, Any] = field(default_factory=dict)
     audio: bytes = b""
     active: bool = False
+    who: str = "user"
     usage: Usage | None = None
 
 
