@@ -40,6 +40,16 @@ import Testing
         #expect(LiveProviders.forApp(nil) == LiveProviders.appDefault)
         #expect(LiveProviders.forApp("openai-realtime:gpt-realtime-2.1") == "openai-realtime:gpt-realtime-2.1")
         #expect(LiveProviders.forApp("gemini-live:gemini-4-live") == "gemini-live:gemini-4-live")
+        #expect(LiveProviders.forApp("minicpm:minicpm-o5-realtime") == "minicpm:minicpm-o5-realtime")
+        #expect(LiveProviders.forApp("minicpm-o:minicpm-o5-realtime") == "minicpm-o:minicpm-o5-realtime")
+        #expect(LiveProviders.forApp("modelbest:minicpm-o5-realtime") == "modelbest:minicpm-o5-realtime")
+    }
+
+    @Test func minicpmLiveDisclosesModelBestAndRequestsModelBestKey() {
+        #expect(Disclosure.recipients(provider: "Anthropic", liveProvider: "minicpm:minicpm-o5-realtime", openAIKey: false)
+            == ["Anthropic", "ModelBest"])
+        #expect(BrainLaunch.brainKeyAccounts(provider: "Demo", liveProvider: "minicpm:minicpm-o5-realtime")
+            == ["MODELBEST_API_KEY", "OPENAI_API_KEY"])
     }
 
     @Test func defaultIsGeminiLive1AndDuplexIsAChoice() {

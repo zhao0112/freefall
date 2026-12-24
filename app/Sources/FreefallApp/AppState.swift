@@ -758,6 +758,10 @@ final class AppState: ObservableObject {
         // The first look is the one exception: it captures nothing, its brain
         // runs the Demo model with no keys on this Mac (OnboardingFlow.firstLookAllowed).
         guard disclosureAccepted || firstLook else {
+            if live {
+                endLive(notify: true)
+                wantsLive = true
+            }
             status = .off
             needsDisclosure = true
             showDisclosure()
@@ -840,18 +844,35 @@ final class AppState: ObservableObject {
         // a capturing session before the permissions page. Stop the brain; the
         // first connect after the consent starts it with the chosen model.
         if !disclosureAccepted && !firstLook {
+            if live {
+                endLive(notify: true)
+                wantsLive = true
+                needsDisclosure = true
+                showDisclosure()
+            }
+            session?.close()
+            session = nil
+            status = .off
             if brainIsRunning() { stopOwnBrain() }
             return
         }
         switch BrainLaunch.settingsChange(brainRunning: brainIsRunning(), sessionOpen: session != nil) {
         case .nothing:
+            if live { connect() }
             return
         case .reconnect:
             connect()  // re-apply the effective mode (Demo = dry run)
         case .restart:
+            let keepLive = live
+            session?.close()
+            session = nil
+            status = .off
             DispatchQueue.global().async { [self] in
                 brain.stop()
-                DispatchQueue.main.async { self.connect() }
+                DispatchQueue.main.async {
+                    if keepLive && !self.live { self.live = true }
+                    self.connect()
+                }
             }
         }
     }
@@ -973,7 +994,10 @@ final class AppState: ObservableObject {
                 s.close()
                 self.session = nil
                 self.status = .off
-                if self.live { self.endLive(notify: false) }
+                if self.live {
+                    self.endLive(notify: false)
+                    self.wantsLive = true
+                }
                 self.needsDisclosure = true
                 self.showDisclosure()
                 return

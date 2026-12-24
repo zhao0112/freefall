@@ -185,6 +185,11 @@ struct SettingsView: View {
                 }
             }
             ModelPicksNote(provider: state.provider, model: state.model)
+            LabeledContent("Live model") {
+                TextField("minicpm:minicpm-o5-realtime", text: $state.liveProvider)
+                    .font(T.mono).textFieldStyle(.roundedBorder).frame(width: 248)
+                    .onSubmit { state.brainSettingsChanged() }
+            }
             ChatGPTPlanRow(state: state)
         }
     }

@@ -1503,6 +1503,8 @@ class Session:
             backend = None
             try:
                 backend = make_backend(candidate, cfg, silence_ms=cfg.live_silence_ms)
+                if speak and hasattr(backend, "enable_voice"):
+                    backend.enable_voice(cfg.data_dir)
                 grounder = None
                 if cfg.grounder:
                     try:

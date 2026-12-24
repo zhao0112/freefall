@@ -154,3 +154,27 @@ let expectedLabels: [OnboardingStep: [String]] = [
     let control = entries.first { $0.label == "Open System Settings for \(ControlPermission.name())" }
     #expect(control?.hint == ControlPermission.settingsHint())
 }
+
+@MainActor
+@Test func manualProvidersSegmentShowsAllSevenProvidersIncludingModelBestWithAccessibility() async throws {
+    #expect(OnboardingView.manualProviders.count == 7)
+    #expect(OnboardingView.manualProviders.contains { $0.value == "ModelBest" && $0.title == "ModelBest" })
+
+    let state = onboardingState()
+    state.agentAccounts = [.codex: .signedOut, .claude: .missing, .antigravity: .missing]
+    state.provider = "ModelBest"
+    state.model = BrainLaunch.provider(named: "ModelBest").defaultModel
+    let entries = await spoken(.agent, state)
+    let controls = entries.filter(\.control)
+
+    for choice in OnboardingView.manualProviders {
+        let pill = try #require(
+            controls.first { $0.label == "Provider: \(choice.title)" },
+            "missing OBSegments pill for \(choice.title)"
+        )
+        #expect(!(pill.hint ?? "").isEmpty, "missing hint for Provider: \(choice.title)")
+    }
+    #expect(controls.contains { $0.label == "ModelBest API key" && !($0.hint ?? "").isEmpty })
+    #expect(controls.contains { $0.label == "Check and save key" && !($0.hint ?? "").isEmpty })
+    #expect(controls.contains { $0.label == "Model name" && !($0.hint ?? "").isEmpty })
+}

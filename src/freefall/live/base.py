@@ -23,6 +23,8 @@ PRICES: dict[str, dict[str, float]] = {
     "gpt-realtime-2.1": dict(in_text=4.00, in_audio=32.00, in_image=5.00, out_text=24.00, out_audio=64.00),
     "gpt-realtime-2.1-mini": dict(in_text=0.60, in_audio=10.00, in_image=0.80, out_text=2.40, out_audio=20.00),
     "qwen3.8-omni-flash-realtime": dict(in_text=0.23, in_audio=0.93, in_image=0.23, out_text=0.70, out_audio=1.87),
+    # ModelBest MiniCPM-o 5.5 realtime preview: usage tokens are tracked directly;
+    # no published static $/1M token schedule yet, so cost() stays 0.0 until published.
     # planner and helper models
     "gemini-3.5-flash-lite": dict(in_text=0.30, in_audio=0.30, in_image=0.30, out_text=2.50, out_audio=2.50),
     "gemini-3.1-flash-lite": dict(in_text=0.25, in_audio=0.50, in_image=0.25, out_text=1.50, out_audio=1.50),
@@ -86,6 +88,7 @@ class LiveBackend(Protocol):
     # after an act (default max_fps); never above what the provider accepts.
     audio_rate: int  # PCM16 sample rate the provider wants (we resample if needed)
     prefers_crops: bool  # each image is a separate, costly item: send changed regions
+    local_barge_in: bool = False  # opt-in client-side debounced duplex barge-in
 
     async def connect(self, system: str, tools: Sequence[ToolSpec]) -> None: ...
     async def send_audio(self, pcm: bytes, rate: int) -> None: ...

@@ -347,4 +347,25 @@ import Testing
         #expect(Disclosure.baseURL(vendor: "ollama", env: [:], configText: "base_urls.ollama = \"http://a/v1\"\n")
             == "http://a/v1")
     }
+
+    @Test func modelBestAndMiniCPMNameModelBestAsRecipient() {
+        #expect(Disclosure.company(vendor: "modelbest") == "ModelBest")
+        #expect(Disclosure.company(vendor: "minicpm") == "ModelBest")
+        #expect(Disclosure.company(vendor: "minicpm-o") == "ModelBest")
+        #expect(Disclosure.recipients(provider: "ModelBest", liveProvider: nil, openAIKey: false) == ["ModelBest"])
+        #expect(Disclosure.recipients(provider: "Anthropic", liveProvider: "minicpm:minicpm-o5-realtime", openAIKey: false)
+            == ["Anthropic", "ModelBest"])
+        #expect(Disclosure.recipients(provider: "ModelBest", liveProvider: "minicpm:minicpm-o5-realtime", openAIKey: true)
+            == ["ModelBest", "OpenAI"])
+        #expect(Disclosure.recipients(provider: "Local", liveProvider: nil, openAIKey: false,
+                                      brainSpecs: ["modelbest:MiniCPM-V-4.7-35B-A3B"]) == ["ModelBest"])
+        #expect(Disclosure.firstRun(provider: "Demo", model: "demo", liveProvider: "minicpm:minicpm-o5-realtime",
+                                    liveOn: true, openAIKey: false).contains("to ModelBest,"))
+
+        var consent = Disclosure.Consent()
+        consent.accept(Disclosure.recipients(provider: "OpenAI", liveProvider: nil, openAIKey: false))
+        let withMiniCPM = Disclosure.recipients(provider: "OpenAI", liveProvider: "minicpm:minicpm-o5-realtime", openAIKey: false)
+        #expect(!consent.covers(withMiniCPM) && consent.unaccepted(withMiniCPM) == ["ModelBest"])
+        #expect(Disclosure.newRecipientsLine(consent.unaccepted(withMiniCPM)) == "New since you last agreed: ModelBest.")
+    }
 }

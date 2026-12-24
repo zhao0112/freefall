@@ -209,7 +209,52 @@ struct OBChoiceCard: View {
     }
 }
 
-/// A two or three way choice drawn as pills (pure SwiftUI so it renders to PNG).
+/// Pure-SwiftUI wrapping layout for pill segments so 7 providers fit cleanly
+/// inside the 720 px onboarding window without horizontal clipping.
+private struct OBWrapLayout: Layout {
+    var spacing: CGFloat = 4
+    var lineSpacing: CGFloat = 6
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxW = proposal.width ?? .infinity
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowH: CGFloat = 0
+        var usedW: CGFloat = 0
+        for view in subviews {
+            let s = view.sizeThatFits(.unspecified)
+            if x > 0 && x + s.width > maxW {
+                usedW = max(usedW, x - spacing)
+                x = 0
+                y += rowH + lineSpacing
+                rowH = 0
+            }
+            x += s.width + spacing
+            rowH = max(rowH, s.height)
+        }
+        usedW = max(usedW, x > 0 ? x - spacing : 0)
+        return CGSize(width: min(maxW, usedW), height: y + rowH)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        var y = bounds.minY
+        var rowH: CGFloat = 0
+        for view in subviews {
+            let s = view.sizeThatFits(.unspecified)
+            if x > bounds.minX && x + s.width > bounds.maxX {
+                x = bounds.minX
+                y += rowH + lineSpacing
+                rowH = 0
+            }
+            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
+            x += s.width + spacing
+            rowH = max(rowH, s.height)
+        }
+    }
+}
+
+/// A two or more way choice drawn as pills (pure SwiftUI so it renders to PNG).
 struct OBSegments<V: Hashable>: View {
     let label: String
     let options: [(value: V, title: String)]
@@ -217,7 +262,7 @@ struct OBSegments<V: Hashable>: View {
     var enabled = true
 
     var body: some View {
-        HStack(spacing: 4) {
+        OBWrapLayout(spacing: 4, lineSpacing: 6) {
             ForEach(options.indices, id: \.self) { i in
                 let o = options[i]
                 let on = o.value == selection

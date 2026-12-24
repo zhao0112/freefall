@@ -21,6 +21,25 @@ import Testing
         #expect(KeyCheck.request(provider: "OpenAI", key: "   ") == nil)
     }
 
+    @Test func modelBestRouteUsesModelsEndpointWithBearerHeader() async throws {
+        let req = try #require(KeyCheck.request(provider: "ModelBest", key: " sk-mb-test \n"))
+        #expect(req.httpMethod == "GET")
+        #expect(req.url?.absoluteString == "https://api.modelbest.cn/v1/models")
+        #expect(req.value(forHTTPHeaderField: "Authorization") == "Bearer sk-mb-test")
+        #expect(KeyCheck.vendor(provider: "ModelBest") == "modelbest")
+
+        var seen: [URLRequest] = []
+        let ok = await KeyCheck.check(provider: "ModelBest", key: "k") { r in seen.append(r); return 200 }
+        let bad = await KeyCheck.check(provider: "ModelBest", key: "k") { r in seen.append(r); return 401 }
+        let limited = await KeyCheck.check(provider: "ModelBest", key: "k") { r in seen.append(r); return 429 }
+        #expect(ok == .valid && bad == .refused && limited == .limited)
+        #expect(seen.count == 3)
+        #expect(seen.allSatisfy {
+            $0.url?.absoluteString == "https://api.modelbest.cn/v1/models"
+                && $0.value(forHTTPHeaderField: "Authorization") == "Bearer k"
+        })
+    }
+
     @Test func verdicts() async {
         func check(_ status: Int?) async -> KeyCheck.Verdict {
             await KeyCheck.check(provider: "Anthropic", key: "k") { r in

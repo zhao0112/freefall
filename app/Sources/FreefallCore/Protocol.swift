@@ -141,7 +141,11 @@ public struct SessionCreate: Codable, Equatable, Sendable {
 /// the offline fake stay reachable from `freefall-client` for development only.
 public enum LiveProviders {
     public static let appDefault = "gemini-live:gemini-live-1"
-    public static let appVendors: Set<String> = ["gemini-live", "gemini", "gemini-duplex", "openai-realtime", "realtime", "openai"]
+    public static let appVendors: Set<String> = [
+        "gemini-live", "gemini", "gemini-duplex",
+        "openai-realtime", "realtime", "openai",
+        "minicpm", "minicpm-o", "modelbest",
+    ]
 
     /// `spec` when the app may use it, else the default.
     public static func forApp(_ spec: String?) -> String {

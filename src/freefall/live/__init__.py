@@ -39,6 +39,9 @@ LIVE_VENDORS = {
     "qwen": "qwen",
     "qwen-omni": "qwen",
     "dashscope": "qwen",
+    "minicpm": "minicpm",
+    "minicpm-o": "minicpm",
+    "modelbest": "minicpm",
     "fake": "fake",
 }
 
