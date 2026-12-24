@@ -389,6 +389,8 @@ class SimLiveSocket:
         self.response_creates = 0
         self.standalone_seen: list[str] = []
         self._barge_started = False
+        self._last_frame_b64: str | None = None
+        self._frames_at_tool_emit = 0
         self._speaking_task: asyncio.Task | None = None
         self._frame_event = asyncio.Event()
         self._turn_done_event = asyncio.Event()
@@ -427,7 +429,14 @@ class SimLiveSocket:
             "output_tokens_details": {"audio_tokens": 60},
         }
 
+    def _record_frame(self, frame_b64: str | None) -> None:
+        if frame_b64 and frame_b64 != self._last_frame_b64:
+            self._last_frame_b64 = frame_b64
+            self.frames_seen += 1
+            self._frame_event.set()
+
     def _enqueue_tool_call(self, call_id: str, name: str, args: dict[str, Any]) -> None:
+        self._frames_at_tool_emit = self.frames_seen
         if self.protocol == "openai":
             self._emit_ev(
                 {
@@ -531,17 +540,17 @@ class SimLiveSocket:
             self._enqueue_tool_call("tc_fix", "act", {"lines": ['click @"Search button"']})
 
     async def _wait_for_fresh_frame(self, baseline_frames: int) -> None:
-        deadline = time.monotonic() + 2.5
+        deadline = time.monotonic() + 3.5
         while self.frames_seen <= baseline_frames and time.monotonic() < deadline:
             self._frame_event.clear()
             with suppress(TimeoutError):
-                await asyncio.wait_for(self._frame_event.wait(), timeout=0.25)
+                async with asyncio.timeout(0.25):
+                    await self._frame_event.wait()
 
     async def _on_tool_result(self, call_id: str, result: dict[str, Any]) -> None:
         self.tool_rounds += 1
-        before_frames = self.frames_seen
         if self.scenario == "rapid_ui_chain" and self.tool_rounds in (1, 2):
-            await self._wait_for_fresh_frame(before_frames)
+            await self._wait_for_fresh_frame(self._frames_at_tool_emit)
         # OpenAI Realtime requires a separate response.create round-trip per tool result
         await asyncio.sleep(self.params.tool_plan_ms / 1000)
 
@@ -575,15 +584,20 @@ class SimLiveSocket:
             self._emit_ev({"event_type": "interaction.created", "interaction_id": "int_sim"})
             return
 
-        if kind in ("input.video.append",) or (kind == "conversation.item.create" and "input_image" in raw):
-            self.frames_seen += 1
-            self._frame_event.set()
+        if kind == "input.video.append":
+            self._record_frame(msg.get("data"))
+            return
+        if kind == "conversation.item.create" and "input_image" in raw:
+            for part in (msg.get("item") or {}).get("content") or []:
+                if isinstance(part, dict) and part.get("type") == "input_image":
+                    url = str(part.get("image_url") or "")
+                    self._record_frame(url.split(",", 1)[-1])
             return
         if kind == "input.append":
             inp = msg.get("input") or {}
-            if inp.get("video_frames"):
-                self.frames_seen += 1
-                self._frame_event.set()
+            frames = inp.get("video_frames") or []
+            if frames:
+                self._record_frame(str(frames[-1]))
             if inp.get("audio_base64"):
                 self.audio_chunks_seen += 1
                 if self.audio_chunks_seen == 1 and self._speaking_task is None:
@@ -647,6 +661,7 @@ async def run_live_system_once(
     speech_pcm: bytes,
 ) -> dict[str, Any]:
     from freefall.live import LiveAgent, Resolver
+    from freefall.live import minicpm as mc
     from freefall.live import openai as oa_mod
     from freefall.live.interactions import GeminiInteractionsBackend
     from freefall.live.minicpm import MiniCPMRealtimeBackend
@@ -673,8 +688,8 @@ async def run_live_system_once(
         backend = MiniCPMRealtimeBackend(
             "minicpm-o5-realtime",
             api_key="k-sim",
-            unit_s=0.25,
-            first_unit_coalesce_s=0.04,
+            unit_s=mc.DEFAULT_UNIT_S,
+            first_unit_coalesce_s=mc.DEFAULT_FIRST_UNIT_COALESCE_S,
             speak=True,
             tts_wav_b64=base64.b64encode(b"RIFF\x00\x00\x00\x00WAVEfmt ").decode("ascii"),
             connector=conn,
@@ -698,7 +713,7 @@ async def run_live_system_once(
     t_speech_end = time.monotonic()
 
     if scenario == "barge_in_redirect":
-        # Wait until model begins audio playback / stale tool, then feed 3 voiced chunks
+        # Wait until model begins audio playback / stale tool, then feed 40 ms chunks at real-time cadence
         deadline = time.monotonic() + 3.0
         while time.monotonic() < deadline and not sess.media_chunks:
             await asyncio.sleep(0.01)
@@ -706,16 +721,17 @@ async def run_live_system_once(
         barge_pcm = make_tone_pcm(0.16, amp=0.35, rate=WIRE_RATE)
         for j in range(0, len(barge_pcm), step):
             agent.feed_audio(barge_pcm[j : j + step])
-            await asyncio.sleep(0.015)
+            await asyncio.sleep(CHUNK_S)
 
-    # Wait for scenario completion (max 5 s)
-    deadline = time.monotonic() + 5.0
+    # Wait for scenario completion (max 10 s)
+    deadline = time.monotonic() + 10.0
     async_delivered = 0
     async_dropped = 0
     while time.monotonic() < deadline:
         if scenario == "multi_step_search_open" and fx.opened == "Opened Jev result 2":
             with suppress(TimeoutError):
-                await asyncio.wait_for(sock._turn_done_event.wait(), timeout=0.3)
+                async with asyncio.timeout(0.3):
+                    await sock._turn_done_event.wait()
             break
         if scenario == "barge_in_redirect" and fx.confirmed_redirect:
             await asyncio.sleep(0.05)
@@ -725,7 +741,8 @@ async def run_live_system_once(
             break
         if scenario == "rapid_ui_chain" and fx.step >= 3:
             with suppress(TimeoutError):
-                await asyncio.wait_for(sock._turn_done_event.wait(), timeout=0.3)
+                async with asyncio.timeout(0.3):
+                    await sock._turn_done_event.wait()
             break
         await asyncio.sleep(0.02)
 
@@ -1017,7 +1034,8 @@ async def run_live_probe() -> dict[str, Any]:
                     await asyncio.sleep(0.3)
                     break
 
-        await asyncio.wait_for(_consume(), timeout=18.0)
+        async with asyncio.timeout(18.0):
+            await _consume()
         await b.close()
         result["realtime_ws"] = {
             "model": "minicpm-o5-realtime",
@@ -1039,7 +1057,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         f"- **Mode**: `{report['mode']}` | **Runs per cell**: `{report['runs']}` | **Seed**: `{report['seed']}`",
         f"- **Machine**: `{report['machine']}`",
-        "- **Offline Fairness Invariant**: All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms` ±12%), token-generation rate (`90 tok/s`), tool-planning latency (`55 ms` ±12%), and UI execution (`12 ms`), isolating strictly architectural protocol mechanics (`server_vad` + `response.create` + `max_fps=0.5` vs `send_text` dropping + server-transcript barge-in vs TDM `input.tool_result` + `input.standalone_event` + opt-in `local_barge_in` + `burst_fps=2.0`).",
+        "- **Offline Fairness Invariant**: All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms` ±12%), token-generation rate (`90 tok/s`), tool-planning latency (`55 ms` ±12%), and UI execution (`12 ms`), isolating strictly architectural protocol mechanics (`server_vad` + `response.create` + `max_fps=0.5`/`burst_fps=2.5` vs `send_text` dropping + server-transcript barge-in + `max_fps=1.0` vs TDM `unit_s=1.0 s`, `first_unit_coalesce_s=0.08 s`, `input.tool_result`, `input.standalone_event`, opt-in `local_barge_in`, and `burst_fps=2.0`).",
+        f"- **Simulator Parameters**: Real-time `CHUNK_S = {CHUNK_S:.2f} s` (40 ms audio chunk cadence in `barge_in_redirect`), production MiniCPM defaults (`DEFAULT_UNIT_S = 1.0 s`, `DEFAULT_FIRST_UNIT_COALESCE_S = 0.08 s`), and content-deduplicated frame detection in `SimLiveSocket` so repeated stale frames in periodic Units never advance fresh-frame counters.",
         "",
         "## Scenario Results (p50 / p95)",
         "",
@@ -1156,6 +1175,8 @@ async def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
     if args.mode == "live":
         live_probe = await run_live_probe()
 
+    from freefall.live import minicpm as mc
+
     return {
         "schema_version": "1.0",
         "kind": "minicpm-comparative-benchmark",
@@ -1168,6 +1189,9 @@ async def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
             "token_rate_tps": TOKEN_RATE_TPS,
             "tool_plan_ms": TOOL_PLAN_MS,
             "exec_ms": EXEC_MS,
+            "chunk_s": CHUNK_S,
+            "minicpm_unit_s": mc.DEFAULT_UNIT_S,
+            "minicpm_first_unit_coalesce_s": mc.DEFAULT_FIRST_UNIT_COALESCE_S,
             "shared_across_live_backends": True,
         },
         "systems": list(SYSTEMS),
@@ -1183,8 +1207,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--scenario", choices=("all", *SCENARIO_NAMES), default="all")
-    parser.add_argument("--out-json", default=str(ROOT / "benchmarks" / "minicpm-comparison.json"))
-    parser.add_argument("--out-md", default=str(ROOT / "benchmarks" / "MINICPM_BENCHMARK.md"))
+    parser.add_argument("--out-json", default=str(ROOT / "benchmarks" / "minicpm" / "minicpm-comparison.json"))
+    parser.add_argument("--out-md", default=str(ROOT / "benchmarks" / "minicpm" / "MINICPM_BENCHMARK.md"))
     args = parser.parse_args(argv)
 
     report = asyncio.run(run_benchmark(args))

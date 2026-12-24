@@ -10,6 +10,9 @@
     "token_rate_tps": 90.0,
     "tool_plan_ms": 55.0,
     "exec_ms": 12.0,
+    "chunk_s": 0.04,
+    "minicpm_unit_s": 1.0,
+    "minicpm_first_unit_coalesce_s": 0.08,
     "shared_across_live_backends": true
   },
   "systems": [
@@ -25,16 +28,16 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 340.1,
-            "speech_end_to_verified_ms": 627.4,
+            "speech_end_to_first_action_ms": 339.4,
+            "speech_end_to_verified_ms": 623.5,
             "tool_turn_overhead_ms": 204.7,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": null,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 361.3,
-            "speech_end_to_verified_ms": 654.8,
+            "speech_end_to_first_action_ms": 362.1,
+            "speech_end_to_verified_ms": 660.2,
             "tool_turn_overhead_ms": 218.7,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": null,
@@ -50,8 +53,8 @@
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 329.2,
-            "speech_end_to_verified_ms": 614.5,
+            "speech_end_to_first_action_ms": 329.7,
+            "speech_end_to_verified_ms": 611.1,
             "tool_turn_overhead_ms": 193.1,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -65,8 +68,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 359.3,
-            "speech_end_to_verified_ms": 640.7,
+            "speech_end_to_first_action_ms": 360.6,
+            "speech_end_to_verified_ms": 633.2,
             "tool_turn_overhead_ms": 211.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -81,7 +84,7 @@
           {
             "ok": true,
             "speech_end_to_first_action_ms": 318.8,
-            "speech_end_to_verified_ms": 599.3,
+            "speech_end_to_verified_ms": 590.5,
             "tool_turn_overhead_ms": 195.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -95,8 +98,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 322.3,
-            "speech_end_to_verified_ms": 587.3,
+            "speech_end_to_first_action_ms": 323.4,
+            "speech_end_to_verified_ms": 582.8,
             "tool_turn_overhead_ms": 210.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -110,8 +113,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 339.6,
-            "speech_end_to_verified_ms": 596.1,
+            "speech_end_to_first_action_ms": 338.0,
+            "speech_end_to_verified_ms": 603.6,
             "tool_turn_overhead_ms": 207.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -126,7 +129,7 @@
           {
             "ok": true,
             "speech_end_to_first_action_ms": 344.7,
-            "speech_end_to_verified_ms": 635.4,
+            "speech_end_to_verified_ms": 628.7,
             "tool_turn_overhead_ms": 194.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -140,8 +143,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 339.3,
-            "speech_end_to_verified_ms": 624.1,
+            "speech_end_to_first_action_ms": 336.7,
+            "speech_end_to_verified_ms": 622.6,
             "tool_turn_overhead_ms": 185.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -155,8 +158,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 360.5,
-            "speech_end_to_verified_ms": 655.2,
+            "speech_end_to_first_action_ms": 360.6,
+            "speech_end_to_verified_ms": 653.4,
             "tool_turn_overhead_ms": 218.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -170,8 +173,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 340.5,
-            "speech_end_to_verified_ms": 630.6,
+            "speech_end_to_first_action_ms": 340.7,
+            "speech_end_to_verified_ms": 624.5,
             "tool_turn_overhead_ms": 201.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -185,8 +188,8 @@
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 362.0,
-            "speech_end_to_verified_ms": 654.3,
+            "speech_end_to_first_action_ms": 363.3,
+            "speech_end_to_verified_ms": 665.7,
             "tool_turn_overhead_ms": 218.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -205,16 +208,16 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 454.1,
-            "speech_end_to_verified_ms": 638.2,
+            "speech_end_to_first_action_ms": 455.5,
+            "speech_end_to_verified_ms": 644.0,
             "tool_turn_overhead_ms": 121.1,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 400.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 468.3,
-            "speech_end_to_verified_ms": 659.0,
+            "speech_end_to_first_action_ms": 478.9,
+            "speech_end_to_verified_ms": 670.6,
             "tool_turn_overhead_ms": 134.5,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 400.0,
@@ -230,8 +233,8 @@
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 454.2,
-            "speech_end_to_verified_ms": 623.9,
+            "speech_end_to_first_action_ms": 452.5,
+            "speech_end_to_verified_ms": 621.1,
             "tool_turn_overhead_ms": 110.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -242,12 +245,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194170.940864458
+            "t_start": 1195716.6501745
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 438.7,
-            "speech_end_to_verified_ms": 613.8,
+            "speech_end_to_first_action_ms": 433.9,
+            "speech_end_to_verified_ms": 621.8,
             "tool_turn_overhead_ms": 115.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -258,12 +261,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194171.618950208
+            "t_start": 1195717.327762208
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 454.0,
-            "speech_end_to_verified_ms": 643.7,
+            "speech_end_to_first_action_ms": 449.8,
+            "speech_end_to_verified_ms": 632.8,
             "tool_turn_overhead_ms": 119.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -274,12 +277,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194172.284661916
+            "t_start": 1195718.002577166
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 449.8,
-            "speech_end_to_verified_ms": 649.6,
+            "speech_end_to_first_action_ms": 458.5,
+            "speech_end_to_verified_ms": 660.4,
             "tool_turn_overhead_ms": 136.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -290,12 +293,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194172.982529125
+            "t_start": 1195718.693795583
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 442.7,
-            "speech_end_to_verified_ms": 626.0,
+            "speech_end_to_first_action_ms": 446.5,
+            "speech_end_to_verified_ms": 649.4,
             "tool_turn_overhead_ms": 130.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -306,12 +309,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194173.689023916
+            "t_start": 1195719.405891
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 467.7,
-            "speech_end_to_verified_ms": 661.9,
+            "speech_end_to_first_action_ms": 486.9,
+            "speech_end_to_verified_ms": 677.4,
             "tool_turn_overhead_ms": 127.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -322,12 +325,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194174.369072
+            "t_start": 1195720.110847083
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 468.8,
-            "speech_end_to_verified_ms": 655.4,
+            "speech_end_to_first_action_ms": 469.1,
+            "speech_end_to_verified_ms": 662.4,
             "tool_turn_overhead_ms": 131.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -338,12 +341,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194175.0860705
+            "t_start": 1195720.839567291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 442.2,
-            "speech_end_to_verified_ms": 632.5,
+            "speech_end_to_first_action_ms": 443.0,
+            "speech_end_to_verified_ms": 629.0,
             "tool_turn_overhead_ms": 116.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -354,12 +357,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194175.795551791
+            "t_start": 1195721.554349083
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 459.6,
-            "speech_end_to_verified_ms": 632.8,
+            "speech_end_to_first_action_ms": 462.1,
+            "speech_end_to_verified_ms": 638.6,
             "tool_turn_overhead_ms": 118.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -370,12 +373,12 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194176.479516916
+            "t_start": 1195722.236198041
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 464.8,
-            "speech_end_to_verified_ms": 648.6,
+            "speech_end_to_first_action_ms": 465.2,
+            "speech_end_to_verified_ms": 649.4,
             "tool_turn_overhead_ms": 122.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -386,7 +389,7 @@
             "total_chain_ms": null,
             "total_tokens": 2015,
             "cost_usd": 0.02938,
-            "t_start": 1194177.166933291
+            "t_start": 1195722.931915666
           }
         ]
       },
@@ -395,16 +398,16 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 145.8,
-            "speech_end_to_verified_ms": 334.5,
+            "speech_end_to_first_action_ms": 148.1,
+            "speech_end_to_verified_ms": 335.3,
             "tool_turn_overhead_ms": 13.7,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 164.9,
-            "speech_end_to_verified_ms": 362.0,
+            "speech_end_to_first_action_ms": 163.8,
+            "speech_end_to_verified_ms": 357.6,
             "tool_turn_overhead_ms": 14.9,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
@@ -415,13 +418,13 @@
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
           "avg_total_tokens": 345.0,
-          "avg_cost_usd": 0.001461
+          "avg_cost_usd": 0.00146
         },
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 149.2,
-            "speech_end_to_verified_ms": 331.5,
+            "speech_end_to_first_action_ms": 149.0,
+            "speech_end_to_verified_ms": 333.6,
             "tool_turn_overhead_ms": 13.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -431,13 +434,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00145,
-            "t_start": 1194177.868433666
+            "cost_usd": 0.00146,
+            "t_start": 1195723.637021166
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 144.6,
-            "speech_end_to_verified_ms": 334.2,
+            "speech_end_to_first_action_ms": 143.8,
+            "speech_end_to_verified_ms": 318.9,
             "tool_turn_overhead_ms": 12.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -447,13 +450,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00145,
-            "t_start": 1194178.254155083
+            "cost_usd": 0.00143,
+            "t_start": 1195724.02608
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 132.0,
-            "speech_end_to_verified_ms": 303.4,
+            "speech_end_to_first_action_ms": 133.3,
+            "speech_end_to_verified_ms": 312.8,
             "tool_turn_overhead_ms": 12.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -463,13 +466,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.0014,
-            "t_start": 1194178.641752958
+            "cost_usd": 0.00142,
+            "t_start": 1195724.399507708
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 162.2,
-            "speech_end_to_verified_ms": 347.1,
+            "speech_end_to_first_action_ms": 158.2,
+            "speech_end_to_verified_ms": 348.4,
             "tool_turn_overhead_ms": 13.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -480,12 +483,12 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00148,
-            "t_start": 1194178.998199541
+            "t_start": 1195724.766355791
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 167.2,
-            "speech_end_to_verified_ms": 362.7,
+            "speech_end_to_first_action_ms": 168.4,
+            "speech_end_to_verified_ms": 359.3,
             "tool_turn_overhead_ms": 13.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -495,13 +498,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00151,
-            "t_start": 1194179.398406916
+            "cost_usd": 0.0015,
+            "t_start": 1195725.169278875
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 138.2,
-            "speech_end_to_verified_ms": 336.1,
+            "speech_end_to_first_action_ms": 137.4,
+            "speech_end_to_verified_ms": 335.0,
             "tool_turn_overhead_ms": 14.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -512,12 +515,12 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00146,
-            "t_start": 1194179.816978458
+            "t_start": 1195725.581997875
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 146.7,
-            "speech_end_to_verified_ms": 332.7,
+            "speech_end_to_first_action_ms": 147.2,
+            "speech_end_to_verified_ms": 349.3,
             "tool_turn_overhead_ms": 14.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -527,13 +530,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00145,
-            "t_start": 1194180.207561666
+            "cost_usd": 0.00148,
+            "t_start": 1195725.971027791
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 155.5,
-            "speech_end_to_verified_ms": 361.1,
+            "speech_end_to_first_action_ms": 155.8,
+            "speech_end_to_verified_ms": 355.6,
             "tool_turn_overhead_ms": 15.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -543,13 +546,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.0015,
-            "t_start": 1194180.594062625
+            "cost_usd": 0.00149,
+            "t_start": 1195726.379300666
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 144.8,
-            "speech_end_to_verified_ms": 328.5,
+            "speech_end_to_first_action_ms": 150.4,
+            "speech_end_to_verified_ms": 319.4,
             "tool_turn_overhead_ms": 12.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -559,13 +562,13 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00145,
-            "t_start": 1194181.007589666
+            "cost_usd": 0.00142,
+            "t_start": 1195726.787448708
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 144.8,
-            "speech_end_to_verified_ms": 334.9,
+            "speech_end_to_first_action_ms": 146.9,
+            "speech_end_to_verified_ms": 335.6,
             "tool_turn_overhead_ms": 14.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -576,7 +579,7 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00146,
-            "t_start": 1194181.390098583
+            "t_start": 1195727.156910541
           }
         ]
       },
@@ -585,16 +588,16 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 191.4,
-            "speech_end_to_verified_ms": 380.9,
+            "speech_end_to_first_action_ms": 234.4,
+            "speech_end_to_verified_ms": 416.4,
             "tool_turn_overhead_ms": 13.9,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 209.7,
-            "speech_end_to_verified_ms": 408.4,
+            "speech_end_to_first_action_ms": 251.6,
+            "speech_end_to_verified_ms": 458.0,
             "tool_turn_overhead_ms": 15.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 500.0,
@@ -604,14 +607,14 @@
           "async_notes_delivered": 0,
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
-          "avg_total_tokens": 585.0,
+          "avg_total_tokens": 445.0,
           "avg_cost_usd": 0.0
         },
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 196.9,
-            "speech_end_to_verified_ms": 393.8,
+            "speech_end_to_first_action_ms": 245.1,
+            "speech_end_to_verified_ms": 435.1,
             "tool_turn_overhead_ms": 13.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -620,14 +623,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194181.778283791
+            "t_start": 1195727.545552791
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 175.4,
-            "speech_end_to_verified_ms": 369.2,
+            "speech_end_to_first_action_ms": 212.2,
+            "speech_end_to_verified_ms": 398.6,
             "tool_turn_overhead_ms": 13.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -636,14 +639,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194182.228243708
+            "t_start": 1195728.033445291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 209.3,
-            "speech_end_to_verified_ms": 402.5,
+            "speech_end_to_first_action_ms": 250.3,
+            "speech_end_to_verified_ms": 453.9,
             "tool_turn_overhead_ms": 14.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -652,14 +655,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194182.651878583
+            "t_start": 1195728.486891708
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 210.0,
-            "speech_end_to_verified_ms": 413.2,
+            "speech_end_to_first_action_ms": 252.6,
+            "speech_end_to_verified_ms": 461.4,
             "tool_turn_overhead_ms": 15.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -668,14 +671,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194183.107068666
+            "t_start": 1195728.994655291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 184.9,
-            "speech_end_to_verified_ms": 383.7,
+            "speech_end_to_first_action_ms": 223.6,
+            "speech_end_to_verified_ms": 419.8,
             "tool_turn_overhead_ms": 14.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -684,14 +687,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194183.573902833
+            "t_start": 1195729.510088375
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 193.9,
-            "speech_end_to_verified_ms": 380.5,
+            "speech_end_to_first_action_ms": 234.0,
+            "speech_end_to_verified_ms": 425.9,
             "tool_turn_overhead_ms": 13.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -700,14 +703,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194184.008471958
+            "t_start": 1195729.98102125
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 185.6,
-            "speech_end_to_verified_ms": 365.5,
+            "speech_end_to_first_action_ms": 235.0,
+            "speech_end_to_verified_ms": 405.3,
             "tool_turn_overhead_ms": 12.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -716,14 +719,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194184.441223375
+            "t_start": 1195730.463582041
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 183.5,
-            "speech_end_to_verified_ms": 363.5,
+            "speech_end_to_first_action_ms": 230.3,
+            "speech_end_to_verified_ms": 404.6,
             "tool_turn_overhead_ms": 13.1,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -732,14 +735,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194184.861228541
+            "t_start": 1195730.920879083
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 191.8,
-            "speech_end_to_verified_ms": 376.9,
+            "speech_end_to_first_action_ms": 234.8,
+            "speech_end_to_verified_ms": 412.8,
             "tool_turn_overhead_ms": 13.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -748,14 +751,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194185.275762833
+            "t_start": 1195731.378428375
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 191.1,
-            "speech_end_to_verified_ms": 381.2,
+            "speech_end_to_first_action_ms": 226.6,
+            "speech_end_to_verified_ms": 412.9,
             "tool_turn_overhead_ms": 14.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -764,9 +767,9 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194185.705339083
+            "t_start": 1195731.8440995
           }
         ]
       }
@@ -778,7 +781,7 @@
           "success_rate": 0.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 605.7,
+            "speech_end_to_verified_ms": 609.9,
             "tool_turn_overhead_ms": 288.4,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": null,
@@ -786,7 +789,7 @@
           },
           "p95": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 643.4,
+            "speech_end_to_verified_ms": 639.7,
             "tool_turn_overhead_ms": 313.1,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": null,
@@ -803,7 +806,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 553.9,
+            "speech_end_to_verified_ms": 551.4,
             "tool_turn_overhead_ms": 261.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -818,7 +821,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 603.1,
+            "speech_end_to_verified_ms": 605.3,
             "tool_turn_overhead_ms": 262.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -833,7 +836,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 608.3,
+            "speech_end_to_verified_ms": 614.5,
             "tool_turn_overhead_ms": 309.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -848,7 +851,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 616.4,
+            "speech_end_to_verified_ms": 620.0,
             "tool_turn_overhead_ms": 300.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -863,7 +866,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 567.5,
+            "speech_end_to_verified_ms": 568.1,
             "tool_turn_overhead_ms": 274.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -878,7 +881,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 650.4,
+            "speech_end_to_verified_ms": 645.5,
             "tool_turn_overhead_ms": 312.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -893,7 +896,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 621.8,
+            "speech_end_to_verified_ms": 622.0,
             "tool_turn_overhead_ms": 304.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -908,7 +911,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 572.5,
+            "speech_end_to_verified_ms": 571.0,
             "tool_turn_overhead_ms": 274.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -923,7 +926,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 579.3,
+            "speech_end_to_verified_ms": 584.8,
             "tool_turn_overhead_ms": 276.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -938,7 +941,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 634.9,
+            "speech_end_to_verified_ms": 632.7,
             "tool_turn_overhead_ms": 313.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 1,
@@ -957,18 +960,18 @@
           "runs": 10,
           "success_rate": 0.0,
           "p50": {
-            "speech_end_to_first_action_ms": 459.1,
-            "speech_end_to_verified_ms": 866.6,
+            "speech_end_to_first_action_ms": 461.0,
+            "speech_end_to_verified_ms": 859.5,
             "tool_turn_overhead_ms": 127.7,
-            "barge_in_flush_ms": 122.7,
+            "barge_in_flush_ms": 122.9,
             "frame_to_tool_ms": 400.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 475.4,
-            "speech_end_to_verified_ms": 899.9,
+            "speech_end_to_first_action_ms": 478.6,
+            "speech_end_to_verified_ms": 906.3,
             "tool_turn_overhead_ms": 137.8,
-            "barge_in_flush_ms": 126.0,
+            "barge_in_flush_ms": 125.5,
             "frame_to_tool_ms": 400.0,
             "total_chain_ms": null
           },
@@ -976,15 +979,79 @@
           "async_notes_delivered": 0,
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
-          "avg_total_tokens": 2167.5,
-          "avg_cost_usd": 0.03336
+          "avg_total_tokens": 2093.0,
+          "avg_cost_usd": 0.032344
         },
         "runs": [
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 478.8,
-            "speech_end_to_verified_ms": 907.0,
+            "speech_end_to_first_action_ms": 479.2,
+            "speech_end_to_verified_ms": 913.5,
             "tool_turn_overhead_ms": 136.4,
+            "barge_in_flush_ms": 123.9,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 400.0,
+            "total_chain_ms": null,
+            "total_tokens": 1795,
+            "cost_usd": 0.02828,
+            "t_start": 1195738.342171
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 451.2,
+            "speech_end_to_verified_ms": 846.2,
+            "tool_turn_overhead_ms": 115.2,
+            "barge_in_flush_ms": 122.1,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 400.0,
+            "total_chain_ms": null,
+            "total_tokens": 1795,
+            "cost_usd": 0.02828,
+            "t_start": 1195739.306567208
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 461.2,
+            "speech_end_to_verified_ms": 854.1,
+            "tool_turn_overhead_ms": 138.2,
+            "barge_in_flush_ms": 123.3,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 400.0,
+            "total_chain_ms": null,
+            "total_tokens": 1795,
+            "cost_usd": 0.02828,
+            "t_start": 1195740.207660625
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 451.1,
+            "speech_end_to_verified_ms": 847.1,
+            "tool_turn_overhead_ms": 121.5,
+            "barge_in_flush_ms": 124.6,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 400.0,
+            "total_chain_ms": null,
+            "total_tokens": 2540,
+            "cost_usd": 0.03844,
+            "t_start": 1195741.117761583
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 462.2,
+            "speech_end_to_verified_ms": 865.0,
+            "tool_turn_overhead_ms": 130.2,
             "barge_in_flush_ms": 122.0,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
@@ -994,78 +1061,14 @@
             "total_chain_ms": null,
             "total_tokens": 1795,
             "cost_usd": 0.02828,
-            "t_start": 1194192.159327958
+            "t_start": 1195742.01879
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 450.9,
-            "speech_end_to_verified_ms": 855.3,
-            "tool_turn_overhead_ms": 115.2,
-            "barge_in_flush_ms": 128.2,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 400.0,
-            "total_chain_ms": null,
-            "total_tokens": 2540,
-            "cost_usd": 0.03844,
-            "t_start": 1194193.12006425
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 460.1,
-            "speech_end_to_verified_ms": 875.7,
-            "tool_turn_overhead_ms": 138.2,
-            "barge_in_flush_ms": 123.4,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 400.0,
-            "total_chain_ms": null,
-            "total_tokens": 1795,
-            "cost_usd": 0.02828,
-            "t_start": 1194194.027353583
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 458.9,
-            "speech_end_to_verified_ms": 860.9,
-            "tool_turn_overhead_ms": 121.5,
-            "barge_in_flush_ms": 121.5,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 400.0,
-            "total_chain_ms": null,
-            "total_tokens": 1795,
-            "cost_usd": 0.02828,
-            "t_start": 1194194.95136175
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 458.4,
-            "speech_end_to_verified_ms": 873.4,
-            "tool_turn_overhead_ms": 130.2,
-            "barge_in_flush_ms": 121.8,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 400.0,
-            "total_chain_ms": null,
-            "total_tokens": 2540,
-            "cost_usd": 0.03844,
-            "t_start": 1194195.866210583
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 471.3,
-            "speech_end_to_verified_ms": 891.3,
+            "speech_end_to_first_action_ms": 477.9,
+            "speech_end_to_verified_ms": 897.5,
             "tool_turn_overhead_ms": 126.1,
-            "barge_in_flush_ms": 122.7,
+            "barge_in_flush_ms": 126.2,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1074,30 +1077,30 @@
             "total_chain_ms": null,
             "total_tokens": 2540,
             "cost_usd": 0.03844,
-            "t_start": 1194196.792430708
+            "t_start": 1195742.936658291
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 442.9,
-            "speech_end_to_verified_ms": 843.7,
+            "speech_end_to_first_action_ms": 436.3,
+            "speech_end_to_verified_ms": 818.5,
             "tool_turn_overhead_ms": 126.3,
-            "barge_in_flush_ms": 121.0,
+            "barge_in_flush_ms": 121.6,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
             "total_chain_ms": null,
-            "total_tokens": 2540,
-            "cost_usd": 0.03844,
-            "t_start": 1194197.735052375
+            "total_tokens": 1795,
+            "cost_usd": 0.02828,
+            "t_start": 1195743.885940875
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 446.8,
-            "speech_end_to_verified_ms": 847.0,
+            "speech_end_to_first_action_ms": 451.5,
+            "speech_end_to_verified_ms": 851.5,
             "tool_turn_overhead_ms": 137.4,
-            "barge_in_flush_ms": 122.9,
+            "barge_in_flush_ms": 122.0,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1106,30 +1109,30 @@
             "total_chain_ms": null,
             "total_tokens": 2540,
             "cost_usd": 0.03844,
-            "t_start": 1194198.63584225
+            "t_start": 1195744.763823041
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 459.3,
-            "speech_end_to_verified_ms": 870.3,
+            "speech_end_to_first_action_ms": 462.0,
+            "speech_end_to_verified_ms": 874.7,
             "tool_turn_overhead_ms": 129.0,
-            "barge_in_flush_ms": 122.8,
+            "barge_in_flush_ms": 124.7,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
             "total_chain_ms": null,
-            "total_tokens": 1795,
-            "cost_usd": 0.02828,
-            "t_start": 1194199.537173291
+            "total_tokens": 2540,
+            "cost_usd": 0.03844,
+            "t_start": 1195745.667131916
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 462.9,
-            "speech_end_to_verified_ms": 863.0,
+            "speech_end_to_first_action_ms": 460.8,
+            "speech_end_to_verified_ms": 871.0,
             "tool_turn_overhead_ms": 116.2,
-            "barge_in_flush_ms": 122.7,
+            "barge_in_flush_ms": 122.5,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1138,7 +1141,7 @@
             "total_chain_ms": null,
             "total_tokens": 1795,
             "cost_usd": 0.02828,
-            "t_start": 1194200.459722833
+            "t_start": 1195746.594061416
           }
         ]
       },
@@ -1147,18 +1150,18 @@
           "runs": 10,
           "success_rate": 0.0,
           "p50": {
-            "speech_end_to_first_action_ms": 151.6,
-            "speech_end_to_verified_ms": 767.4,
+            "speech_end_to_first_action_ms": 152.3,
+            "speech_end_to_verified_ms": 770.7,
             "tool_turn_overhead_ms": 13.9,
-            "barge_in_flush_ms": 342.4,
+            "barge_in_flush_ms": 343.8,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 168.1,
-            "speech_end_to_verified_ms": 809.0,
+            "speech_end_to_first_action_ms": 173.4,
+            "speech_end_to_verified_ms": 814.4,
             "tool_turn_overhead_ms": 15.1,
-            "barge_in_flush_ms": 343.8,
+            "barge_in_flush_ms": 346.3,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null
           },
@@ -1167,15 +1170,31 @@
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
           "avg_total_tokens": 345.0,
-          "avg_cost_usd": 0.002217
+          "avg_cost_usd": 0.002226
         },
         "runs": [
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 151.6,
-            "speech_end_to_verified_ms": 774.1,
+            "speech_end_to_first_action_ms": 152.8,
+            "speech_end_to_verified_ms": 769.9,
             "tool_turn_overhead_ms": 14.0,
-            "barge_in_flush_ms": 341.0,
+            "barge_in_flush_ms": 344.2,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.00221,
+            "t_start": 1195747.52105675
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 147.8,
+            "speech_end_to_verified_ms": 771.5,
+            "tool_turn_overhead_ms": 14.5,
+            "barge_in_flush_ms": 341.4,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1184,30 +1203,14 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00222,
-            "t_start": 1194201.376546333
+            "t_start": 1195748.34269975
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 146.1,
-            "speech_end_to_verified_ms": 752.9,
-            "tool_turn_overhead_ms": 14.5,
-            "barge_in_flush_ms": 341.8,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00219,
-            "t_start": 1194202.202189041
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 155.5,
-            "speech_end_to_verified_ms": 777.9,
+            "speech_end_to_first_action_ms": 156.5,
+            "speech_end_to_verified_ms": 778.3,
             "tool_turn_overhead_ms": 13.1,
-            "barge_in_flush_ms": 343.1,
+            "barge_in_flush_ms": 343.8,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1216,14 +1219,14 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00223,
-            "t_start": 1194203.006728791
+            "t_start": 1195749.168162
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 136.7,
-            "speech_end_to_verified_ms": 732.7,
+            "speech_end_to_first_action_ms": 137.6,
+            "speech_end_to_verified_ms": 735.5,
             "tool_turn_overhead_ms": 13.6,
-            "barge_in_flush_ms": 343.6,
+            "barge_in_flush_ms": 343.3,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1231,15 +1234,15 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00215,
-            "t_start": 1194203.837001333
+            "cost_usd": 0.00216,
+            "t_start": 1195750.001148208
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 133.6,
-            "speech_end_to_verified_ms": 740.5,
+            "speech_end_to_first_action_ms": 133.9,
+            "speech_end_to_verified_ms": 734.8,
             "tool_turn_overhead_ms": 12.8,
-            "barge_in_flush_ms": 341.6,
+            "barge_in_flush_ms": 344.5,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1247,15 +1250,31 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00217,
-            "t_start": 1194204.623940291
+            "cost_usd": 0.00216,
+            "t_start": 1195750.79439575
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 168.9,
-            "speech_end_to_verified_ms": 810.5,
+            "speech_end_to_first_action_ms": 180.2,
+            "speech_end_to_verified_ms": 820.4,
             "tool_turn_overhead_ms": 15.0,
-            "barge_in_flush_ms": 343.0,
+            "barge_in_flush_ms": 347.7,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.0023,
+            "t_start": 1195751.5845135
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 164.3,
+            "speech_end_to_verified_ms": 807.1,
+            "tool_turn_overhead_ms": 14.4,
+            "barge_in_flush_ms": 343.8,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1264,14 +1283,30 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00229,
-            "t_start": 1194205.417617708
+            "t_start": 1195752.455066875
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 167.2,
-            "speech_end_to_verified_ms": 807.2,
-            "tool_turn_overhead_ms": 14.4,
-            "barge_in_flush_ms": 343.9,
+            "speech_end_to_first_action_ms": 151.8,
+            "speech_end_to_verified_ms": 767.7,
+            "tool_turn_overhead_ms": 12.1,
+            "barge_in_flush_ms": 343.7,
+            "stale_action_bleed_count": 1,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 0,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.00221,
+            "t_start": 1195753.316845
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": 165.1,
+            "speech_end_to_verified_ms": 804.6,
+            "tool_turn_overhead_ms": 15.2,
+            "barge_in_flush_ms": 341.3,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1280,14 +1315,14 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00228,
-            "t_start": 1194206.281935416
+            "t_start": 1195754.136284291
           },
           {
             "ok": false,
-            "speech_end_to_first_action_ms": 151.7,
-            "speech_end_to_verified_ms": 760.6,
-            "tool_turn_overhead_ms": 12.1,
-            "barge_in_flush_ms": 341.1,
+            "speech_end_to_first_action_ms": 146.5,
+            "speech_end_to_verified_ms": 759.6,
+            "tool_turn_overhead_ms": 13.9,
+            "barge_in_flush_ms": 343.8,
             "stale_action_bleed_count": 1,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
@@ -1296,39 +1331,7 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.0022,
-            "t_start": 1194207.141419875
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 163.7,
-            "speech_end_to_verified_ms": 797.4,
-            "tool_turn_overhead_ms": 15.2,
-            "barge_in_flush_ms": 343.2,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00227,
-            "t_start": 1194207.955353375
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": 139.5,
-            "speech_end_to_verified_ms": 743.3,
-            "tool_turn_overhead_ms": 13.9,
-            "barge_in_flush_ms": 341.8,
-            "stale_action_bleed_count": 1,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 0,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00217,
-            "t_start": 1194208.805997875
+            "t_start": 1195754.994329916
           }
         ]
       },
@@ -1337,18 +1340,18 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 446.5,
-            "speech_end_to_verified_ms": 518.5,
+            "speech_end_to_first_action_ms": 1235.2,
+            "speech_end_to_verified_ms": 1310.0,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.2,
+            "barge_in_flush_ms": 43.1,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null
           },
           "p95": {
-            "speech_end_to_first_action_ms": 471.9,
-            "speech_end_to_verified_ms": 542.6,
+            "speech_end_to_first_action_ms": 1248.8,
+            "speech_end_to_verified_ms": 1326.2,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 17.4,
+            "barge_in_flush_ms": 44.5,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null
           },
@@ -1356,169 +1359,169 @@
           "async_notes_delivered": 0,
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
-          "avg_total_tokens": 627.0,
+          "avg_total_tokens": 445.0,
           "avg_cost_usd": 0.0
         },
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 481.8,
-            "speech_end_to_verified_ms": 553.0,
+            "speech_end_to_first_action_ms": 1241.1,
+            "speech_end_to_verified_ms": 1315.9,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.2,
+            "barge_in_flush_ms": 43.3,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 725,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194209.603314125
+            "t_start": 1195755.807667458
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 450.2,
-            "speech_end_to_verified_ms": 518.4,
+            "speech_end_to_first_action_ms": 1240.5,
+            "speech_end_to_verified_ms": 1330.1,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.0,
+            "barge_in_flush_ms": 42.8,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194210.207632
+            "t_start": 1195757.181526416
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 442.9,
-            "speech_end_to_verified_ms": 516.0,
+            "speech_end_to_first_action_ms": 1232.9,
+            "speech_end_to_verified_ms": 1304.8,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 17.8,
+            "barge_in_flush_ms": 43.7,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194210.778448791
+            "t_start": 1195758.568184291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 449.9,
-            "speech_end_to_verified_ms": 520.2,
+            "speech_end_to_first_action_ms": 1237.6,
+            "speech_end_to_verified_ms": 1320.3,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.1,
+            "barge_in_flush_ms": 43.8,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194211.344264083
+            "t_start": 1195759.926416916
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 434.4,
-            "speech_end_to_verified_ms": 502.4,
+            "speech_end_to_first_action_ms": 1224.7,
+            "speech_end_to_verified_ms": 1300.8,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.2,
+            "barge_in_flush_ms": 41.3,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 725,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194211.913397875
+            "t_start": 1195761.298801125
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 455.8,
-            "speech_end_to_verified_ms": 527.2,
+            "speech_end_to_first_action_ms": 1247.4,
+            "speech_end_to_verified_ms": 1315.2,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.5,
+            "barge_in_flush_ms": 43.0,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194212.468928
+            "t_start": 1195762.652958625
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 429.0,
-            "speech_end_to_verified_ms": 498.3,
+            "speech_end_to_first_action_ms": 1219.9,
+            "speech_end_to_verified_ms": 1297.6,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.2,
+            "barge_in_flush_ms": 42.8,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194213.048434041
+            "t_start": 1195764.021986208
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 459.8,
-            "speech_end_to_verified_ms": 530.0,
+            "speech_end_to_first_action_ms": 1250.0,
+            "speech_end_to_verified_ms": 1321.5,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.2,
+            "barge_in_flush_ms": 43.2,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194213.597273583
+            "t_start": 1195765.372986916
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 431.1,
-            "speech_end_to_verified_ms": 500.1,
+            "speech_end_to_first_action_ms": 1220.4,
+            "speech_end_to_verified_ms": 1298.6,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.4,
+            "barge_in_flush_ms": 42.0,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 725,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194214.176755125
+            "t_start": 1195766.750302166
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 443.2,
-            "speech_end_to_verified_ms": 518.7,
+            "speech_end_to_first_action_ms": 1232.1,
+            "speech_end_to_verified_ms": 1303.7,
             "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": 16.9,
+            "barge_in_flush_ms": 45.1,
             "stale_action_bleed_count": 0,
             "async_notes_delivered": 0,
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194214.728881583
+            "t_start": 1195768.101906916
           }
         ]
       }
@@ -1530,7 +1533,7 @@
           "success_rate": 0.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 297.2,
+            "speech_end_to_verified_ms": 297.3,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": null,
@@ -1555,7 +1558,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 304.6,
+            "speech_end_to_verified_ms": 305.5,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1570,7 +1573,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 260.5,
+            "speech_end_to_verified_ms": 260.7,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1585,7 +1588,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 302.5,
+            "speech_end_to_verified_ms": 302.7,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1600,7 +1603,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 304.3,
+            "speech_end_to_verified_ms": 303.4,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1615,7 +1618,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 271.3,
+            "speech_end_to_verified_ms": 271.4,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1630,7 +1633,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 276.0,
+            "speech_end_to_verified_ms": 278.3,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1645,7 +1648,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 292.0,
+            "speech_end_to_verified_ms": 291.9,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1660,7 +1663,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 303.0,
+            "speech_end_to_verified_ms": 303.1,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1675,7 +1678,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 312.7,
+            "speech_end_to_verified_ms": 312.0,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1690,7 +1693,7 @@
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 284.5,
+            "speech_end_to_verified_ms": 284.6,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1710,7 +1713,7 @@
           "success_rate": 1.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 606.3,
+            "speech_end_to_verified_ms": 608.9,
             "tool_turn_overhead_ms": 111.7,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 2000.0,
@@ -1718,7 +1721,7 @@
           },
           "p95": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 628.5,
+            "speech_end_to_verified_ms": 624.6,
             "tool_turn_overhead_ms": 118.3,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 2000.0,
@@ -1735,7 +1738,7 @@
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 618.2,
+            "speech_end_to_verified_ms": 609.1,
             "tool_turn_overhead_ms": 105.1,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1746,12 +1749,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194218.225008583
+            "t_start": 1195772.412885666
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 596.2,
+            "speech_end_to_verified_ms": 608.7,
             "tool_turn_overhead_ms": 112.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1762,12 +1765,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194218.896932708
+            "t_start": 1195773.074651333
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 586.5,
+            "speech_end_to_verified_ms": 592.1,
             "tool_turn_overhead_ms": 121.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1778,12 +1781,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194219.546916416
+            "t_start": 1195773.7412145
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 626.9,
+            "speech_end_to_verified_ms": 620.6,
             "tool_turn_overhead_ms": 114.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1794,12 +1797,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194220.187632583
+            "t_start": 1195774.390382916
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 618.9,
+            "speech_end_to_verified_ms": 620.0,
             "tool_turn_overhead_ms": 105.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1810,12 +1813,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194220.867018375
+            "t_start": 1195775.067173958
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 603.0,
+            "speech_end_to_verified_ms": 621.5,
             "tool_turn_overhead_ms": 104.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1826,12 +1829,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194221.539700416
+            "t_start": 1195775.744695625
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 607.8,
+            "speech_end_to_verified_ms": 596.4,
             "tool_turn_overhead_ms": 104.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1842,12 +1845,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194222.196118
+            "t_start": 1195776.427231916
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 629.9,
+            "speech_end_to_verified_ms": 627.2,
             "tool_turn_overhead_ms": 114.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1858,12 +1861,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194222.857938708
+            "t_start": 1195777.080163
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 604.9,
+            "speech_end_to_verified_ms": 601.4,
             "tool_turn_overhead_ms": 111.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1874,12 +1877,12 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194223.539840583
+            "t_start": 1195777.76250675
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 598.2,
+            "speech_end_to_verified_ms": 604.9,
             "tool_turn_overhead_ms": 112.1,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1890,7 +1893,7 @@
             "total_chain_ms": null,
             "total_tokens": 1050,
             "cost_usd": 0.01812,
-            "t_start": 1194224.198504666
+            "t_start": 1195778.419103875
           }
         ]
       },
@@ -1900,7 +1903,7 @@
           "success_rate": 0.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 299.4,
+            "speech_end_to_verified_ms": 304.6,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
@@ -1908,7 +1911,7 @@
           },
           "p95": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 321.8,
+            "speech_end_to_verified_ms": 309.5,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
@@ -1919,13 +1922,13 @@
           "async_notes_dropped": 10,
           "stream_continuity": 1.0,
           "avg_total_tokens": 345.0,
-          "avg_cost_usd": 0.001401
+          "avg_cost_usd": 0.001403
         },
         "runs": [
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 299.5,
+            "speech_end_to_verified_ms": 303.7,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -1936,60 +1939,12 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.0014,
-            "t_start": 1194224.851493
+            "t_start": 1195779.079199625
           },
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 299.2,
-            "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": null,
-            "stale_action_bleed_count": 0,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 1,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00139,
-            "t_start": 1194225.20779025
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 317.3,
-            "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": null,
-            "stale_action_bleed_count": 0,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 1,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00143,
-            "t_start": 1194225.560401875
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 300.4,
-            "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": null,
-            "stale_action_bleed_count": 0,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 1,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00139,
-            "t_start": 1194225.931717333
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 300.7,
+            "speech_end_to_verified_ms": 307.1,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2000,12 +1955,60 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.0014,
-            "t_start": 1194226.281103625
+            "t_start": 1195779.435876541
           },
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 297.6,
+            "speech_end_to_verified_ms": 299.7,
+            "tool_turn_overhead_ms": 0.0,
+            "barge_in_flush_ms": null,
+            "stale_action_bleed_count": 0,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 1,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.0014,
+            "t_start": 1195779.795318083
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": null,
+            "speech_end_to_verified_ms": 303.6,
+            "tool_turn_overhead_ms": 0.0,
+            "barge_in_flush_ms": null,
+            "stale_action_bleed_count": 0,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 1,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.0014,
+            "t_start": 1195780.151889125
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": null,
+            "speech_end_to_verified_ms": 305.5,
+            "tool_turn_overhead_ms": 0.0,
+            "barge_in_flush_ms": null,
+            "stale_action_bleed_count": 0,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 1,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.00141,
+            "t_start": 1195780.509596541
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": null,
+            "speech_end_to_verified_ms": 294.8,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2016,12 +2019,44 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00139,
-            "t_start": 1194226.635584333
+            "t_start": 1195780.871492958
           },
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 295.7,
+            "speech_end_to_verified_ms": 307.8,
+            "tool_turn_overhead_ms": 0.0,
+            "barge_in_flush_ms": null,
+            "stale_action_bleed_count": 0,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 1,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.00141,
+            "t_start": 1195781.224887791
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": null,
+            "speech_end_to_verified_ms": 308.0,
+            "tool_turn_overhead_ms": 0.0,
+            "barge_in_flush_ms": null,
+            "stale_action_bleed_count": 0,
+            "async_notes_delivered": 0,
+            "async_notes_dropped": 1,
+            "stream_continuity": 1.0,
+            "frame_to_tool_ms": 1000.0,
+            "total_chain_ms": null,
+            "total_tokens": 345,
+            "cost_usd": 0.00141,
+            "t_start": 1195781.589541875
+          },
+          {
+            "ok": false,
+            "speech_end_to_first_action_ms": null,
+            "speech_end_to_verified_ms": 290.2,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2032,12 +2067,12 @@
             "total_chain_ms": null,
             "total_tokens": 345,
             "cost_usd": 0.00139,
-            "t_start": 1194226.986952375
+            "t_start": 1195781.955328
           },
           {
             "ok": false,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 325.5,
+            "speech_end_to_verified_ms": 310.8,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2047,40 +2082,8 @@
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
             "total_tokens": 345,
-            "cost_usd": 0.00144,
-            "t_start": 1194227.336659208
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 298.2,
-            "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": null,
-            "stale_action_bleed_count": 0,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 1,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00139,
-            "t_start": 1194227.716038708
-          },
-          {
-            "ok": false,
-            "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 298.8,
-            "tool_turn_overhead_ms": 0.0,
-            "barge_in_flush_ms": null,
-            "stale_action_bleed_count": 0,
-            "async_notes_delivered": 0,
-            "async_notes_dropped": 1,
-            "stream_continuity": 1.0,
-            "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": null,
-            "total_tokens": 345,
-            "cost_usd": 0.00139,
-            "t_start": 1194228.066990875
+            "cost_usd": 0.00142,
+            "t_start": 1195782.305196458
           }
         ]
       },
@@ -2090,7 +2093,7 @@
           "success_rate": 1.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 347.4,
+            "speech_end_to_verified_ms": 393.1,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
@@ -2098,7 +2101,7 @@
           },
           "p95": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 366.3,
+            "speech_end_to_verified_ms": 416.1,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
@@ -2108,14 +2111,14 @@
           "async_notes_delivered": 10,
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
-          "avg_total_tokens": 585.0,
+          "avg_total_tokens": 445.0,
           "avg_cost_usd": 0.0
         },
         "runs": [
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 365.9,
+            "speech_end_to_verified_ms": 409.5,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2124,14 +2127,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194228.419281958
+            "t_start": 1195782.672763416
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 366.7,
+            "speech_end_to_verified_ms": 420.7,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2140,14 +2143,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194228.837241
+            "t_start": 1195783.137626416
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 363.7,
+            "speech_end_to_verified_ms": 410.4,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2156,14 +2159,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194229.255739333
+            "t_start": 1195783.621063958
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 349.0,
+            "speech_end_to_verified_ms": 397.9,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2172,14 +2175,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194229.672288625
+            "t_start": 1195784.087479333
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 365.4,
+            "speech_end_to_verified_ms": 393.7,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2188,14 +2191,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194230.074121833
+            "t_start": 1195784.538088083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 322.9,
+            "speech_end_to_verified_ms": 366.5,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2204,14 +2207,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194230.490018291
+            "t_start": 1195784.986348333
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 344.7,
+            "speech_end_to_verified_ms": 389.3,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2220,14 +2223,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194230.863982833
+            "t_start": 1195785.408321333
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 345.8,
+            "speech_end_to_verified_ms": 385.2,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2236,14 +2239,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194231.261378583
+            "t_start": 1195785.849850958
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 345.5,
+            "speech_end_to_verified_ms": 389.4,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2252,14 +2255,14 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194231.657272125
+            "t_start": 1195786.287457541
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 341.6,
+            "speech_end_to_verified_ms": 392.5,
             "tool_turn_overhead_ms": 0.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2268,9 +2271,9 @@
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
             "total_chain_ms": null,
-            "total_tokens": 585,
+            "total_tokens": 445,
             "cost_usd": 0.0,
-            "t_start": 1194232.055821
+            "t_start": 1195786.734415375
           }
         ]
       }
@@ -2282,19 +2285,19 @@
           "success_rate": 1.0,
           "p50": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 798.3,
+            "speech_end_to_verified_ms": 806.8,
             "tool_turn_overhead_ms": 197.4,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 203.6,
-            "total_chain_ms": 798.3
+            "total_chain_ms": 806.8
           },
           "p95": {
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 857.3,
+            "speech_end_to_verified_ms": 865.3,
             "tool_turn_overhead_ms": 208.9,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 219.9,
-            "total_chain_ms": 857.3
+            "total_chain_ms": 865.3
           },
           "stale_action_bleed_count": 0,
           "async_notes_delivered": 0,
@@ -2307,7 +2310,7 @@
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 803.4,
+            "speech_end_to_verified_ms": 808.2,
             "tool_turn_overhead_ms": 206.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2315,14 +2318,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 204.9,
-            "total_chain_ms": 803.4,
+            "total_chain_ms": 808.2,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 853.3,
+            "speech_end_to_verified_ms": 860.4,
             "tool_turn_overhead_ms": 206.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2330,14 +2333,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 220.7,
-            "total_chain_ms": 853.3,
+            "total_chain_ms": 860.4,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 793.2,
+            "speech_end_to_verified_ms": 805.4,
             "tool_turn_overhead_ms": 181.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2345,14 +2348,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 202.2,
-            "total_chain_ms": 793.2,
+            "total_chain_ms": 805.4,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 806.1,
+            "speech_end_to_verified_ms": 818.4,
             "tool_turn_overhead_ms": 203.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2360,14 +2363,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 205.6,
-            "total_chain_ms": 806.1,
+            "total_chain_ms": 818.4,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 782.6,
+            "speech_end_to_verified_ms": 792.0,
             "tool_turn_overhead_ms": 177.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2375,14 +2378,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 196.0,
-            "total_chain_ms": 782.6,
+            "total_chain_ms": 792.0,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 820.9,
+            "speech_end_to_verified_ms": 827.8,
             "tool_turn_overhead_ms": 198.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2390,14 +2393,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 210.1,
-            "total_chain_ms": 820.9,
+            "total_chain_ms": 827.8,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 746.1,
+            "speech_end_to_verified_ms": 755.1,
             "tool_turn_overhead_ms": 193.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2405,14 +2408,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 188.5,
-            "total_chain_ms": 746.1,
+            "total_chain_ms": 755.1,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 745.6,
+            "speech_end_to_verified_ms": 753.4,
             "tool_turn_overhead_ms": 186.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2420,14 +2423,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 187.2,
-            "total_chain_ms": 745.6,
+            "total_chain_ms": 753.4,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 860.6,
+            "speech_end_to_verified_ms": 869.3,
             "tool_turn_overhead_ms": 210.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2435,14 +2438,14 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 219.0,
-            "total_chain_ms": 860.6,
+            "total_chain_ms": 869.3,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": null,
-            "speech_end_to_verified_ms": 771.9,
+            "speech_end_to_verified_ms": 774.5,
             "tool_turn_overhead_ms": 196.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2450,7 +2453,7 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 197.3,
-            "total_chain_ms": 771.9,
+            "total_chain_ms": 774.5,
             "total_tokens": 1650,
             "cost_usd": 0.00083
           }
@@ -2461,20 +2464,20 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 449.9,
-            "speech_end_to_verified_ms": 1003.8,
+            "speech_end_to_first_action_ms": 452.1,
+            "speech_end_to_verified_ms": 1020.5,
             "tool_turn_overhead_ms": 199.1,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1003.8
+            "total_chain_ms": 1020.5
           },
           "p95": {
-            "speech_end_to_first_action_ms": 467.6,
-            "speech_end_to_verified_ms": 1029.9,
+            "speech_end_to_first_action_ms": 470.7,
+            "speech_end_to_verified_ms": 1047.8,
             "tool_turn_overhead_ms": 214.5,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1029.9
+            "total_chain_ms": 1047.8
           },
           "stale_action_bleed_count": 0,
           "async_notes_delivered": 0,
@@ -2486,8 +2489,8 @@
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 467.6,
-            "speech_end_to_verified_ms": 1022.5,
+            "speech_end_to_first_action_ms": 468.2,
+            "speech_end_to_verified_ms": 1030.4,
             "tool_turn_overhead_ms": 185.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2495,15 +2498,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1022.5,
+            "total_chain_ms": 1030.4,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194240.448248583
+            "t_start": 1195795.260390583
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 458.7,
-            "speech_end_to_verified_ms": 1027.6,
+            "speech_end_to_first_action_ms": 465.9,
+            "speech_end_to_verified_ms": 1043.7,
             "tool_turn_overhead_ms": 204.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2511,15 +2514,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1027.6,
+            "total_chain_ms": 1043.7,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194241.525749416
+            "t_start": 1195796.345089833
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 431.4,
-            "speech_end_to_verified_ms": 977.6,
+            "speech_end_to_first_action_ms": 430.4,
+            "speech_end_to_verified_ms": 992.2,
             "tool_turn_overhead_ms": 176.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2527,15 +2530,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 977.6,
+            "total_chain_ms": 992.2,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194242.615346416
+            "t_start": 1195797.442479541
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 451.7,
-            "speech_end_to_verified_ms": 996.6,
+            "speech_end_to_first_action_ms": 451.8,
+            "speech_end_to_verified_ms": 1023.0,
             "tool_turn_overhead_ms": 179.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2543,15 +2546,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 996.6,
+            "total_chain_ms": 1023.0,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194243.645879833
+            "t_start": 1195798.488799833
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 442.9,
-            "speech_end_to_verified_ms": 1000.2,
+            "speech_end_to_first_action_ms": 452.5,
+            "speech_end_to_verified_ms": 1013.4,
             "tool_turn_overhead_ms": 197.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2559,15 +2562,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1000.2,
+            "total_chain_ms": 1013.4,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194244.69335175
+            "t_start": 1195799.564143583
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 467.5,
-            "speech_end_to_verified_ms": 1031.7,
+            "speech_end_to_first_action_ms": 472.7,
+            "speech_end_to_verified_ms": 1051.2,
             "tool_turn_overhead_ms": 214.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2575,15 +2578,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1031.7,
+            "total_chain_ms": 1051.2,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194245.745909833
+            "t_start": 1195800.630304833
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 447.9,
-            "speech_end_to_verified_ms": 1006.6,
+            "speech_end_to_first_action_ms": 448.5,
+            "speech_end_to_verified_ms": 1018.0,
             "tool_turn_overhead_ms": 200.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2591,15 +2594,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1006.6,
+            "total_chain_ms": 1018.0,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194246.83071675
+            "t_start": 1195801.731274291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 455.5,
-            "speech_end_to_verified_ms": 998.0,
+            "speech_end_to_first_action_ms": 456.6,
+            "speech_end_to_verified_ms": 1004.0,
             "tool_turn_overhead_ms": 172.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2607,15 +2610,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 998.0,
+            "total_chain_ms": 1004.0,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194247.891509041
+            "t_start": 1195802.8038385
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 440.9,
-            "speech_end_to_verified_ms": 1000.9,
+            "speech_end_to_first_action_ms": 445.9,
+            "speech_end_to_verified_ms": 1016.1,
             "tool_turn_overhead_ms": 205.1,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2623,15 +2626,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1000.9,
+            "total_chain_ms": 1016.1,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194248.94143025
+            "t_start": 1195803.858343125
           },
           {
             "ok": true,
             "speech_end_to_first_action_ms": 448.1,
-            "speech_end_to_verified_ms": 1014.9,
+            "speech_end_to_verified_ms": 1022.9,
             "tool_turn_overhead_ms": 214.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2639,10 +2642,10 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 400.0,
-            "total_chain_ms": 1014.9,
+            "total_chain_ms": 1022.9,
             "total_tokens": 3200,
             "cost_usd": 0.04174,
-            "t_start": 1194249.994598833
+            "t_start": 1195804.928140916
           }
         ]
       },
@@ -2651,33 +2654,33 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 153.9,
-            "speech_end_to_verified_ms": 2096.1,
+            "speech_end_to_first_action_ms": 151.9,
+            "speech_end_to_verified_ms": 2102.7,
             "tool_turn_overhead_ms": 28.4,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2096.1
+            "total_chain_ms": 2102.7
           },
           "p95": {
-            "speech_end_to_first_action_ms": 165.2,
-            "speech_end_to_verified_ms": 2106.3,
+            "speech_end_to_first_action_ms": 164.3,
+            "speech_end_to_verified_ms": 2115.8,
             "tool_turn_overhead_ms": 30.2,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2106.3
+            "total_chain_ms": 2115.8
           },
           "stale_action_bleed_count": 0,
           "async_notes_delivered": 0,
           "async_notes_dropped": 0,
           "stream_continuity": 1.0,
           "avg_total_tokens": 705.0,
-          "avg_cost_usd": 0.005079
+          "avg_cost_usd": 0.005091
         },
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 145.9,
-            "speech_end_to_verified_ms": 2084.4,
+            "speech_end_to_first_action_ms": 146.6,
+            "speech_end_to_verified_ms": 2099.8,
             "tool_turn_overhead_ms": 26.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2685,15 +2688,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2084.4,
+            "total_chain_ms": 2099.8,
             "total_tokens": 705,
-            "cost_usd": 0.00506,
-            "t_start": 1194251.060558291
+            "cost_usd": 0.00508,
+            "t_start": 1195806.004048666
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 166.1,
-            "speech_end_to_verified_ms": 2100.2,
+            "speech_end_to_first_action_ms": 165.2,
+            "speech_end_to_verified_ms": 2113.6,
             "tool_turn_overhead_ms": 29.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2701,15 +2704,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2100.2,
+            "total_chain_ms": 2113.6,
             "total_tokens": 705,
-            "cost_usd": 0.00509,
-            "t_start": 1194253.198895166
+            "cost_usd": 0.00511,
+            "t_start": 1195808.157204041
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 160.2,
-            "speech_end_to_verified_ms": 2101.8,
+            "speech_end_to_first_action_ms": 159.4,
+            "speech_end_to_verified_ms": 2105.0,
             "tool_turn_overhead_ms": 29.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2717,15 +2720,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2101.8,
+            "total_chain_ms": 2105.0,
             "total_tokens": 705,
             "cost_usd": 0.00509,
-            "t_start": 1194255.353108958
+            "t_start": 1195810.325085541
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 164.0,
-            "speech_end_to_verified_ms": 2103.7,
+            "speech_end_to_first_action_ms": 163.2,
+            "speech_end_to_verified_ms": 2117.2,
             "tool_turn_overhead_ms": 30.6,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2733,15 +2736,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2103.7,
+            "total_chain_ms": 2117.2,
             "total_tokens": 705,
-            "cost_usd": 0.00509,
-            "t_start": 1194257.506346666
+            "cost_usd": 0.00512,
+            "t_start": 1195812.483127458
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 153.5,
-            "speech_end_to_verified_ms": 2093.2,
+            "speech_end_to_first_action_ms": 151.1,
+            "speech_end_to_verified_ms": 2100.3,
             "tool_turn_overhead_ms": 27.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2749,15 +2752,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2093.2,
+            "total_chain_ms": 2100.3,
             "total_tokens": 705,
-            "cost_usd": 0.00507,
-            "t_start": 1194259.66406725
+            "cost_usd": 0.00509,
+            "t_start": 1195814.655456041
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 146.8,
-            "speech_end_to_verified_ms": 2099.1,
+            "speech_end_to_first_action_ms": 147.2,
+            "speech_end_to_verified_ms": 2114.1,
             "tool_turn_overhead_ms": 29.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2765,15 +2768,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2099.1,
+            "total_chain_ms": 2114.1,
             "total_tokens": 705,
-            "cost_usd": 0.00509,
-            "t_start": 1194261.809412083
+            "cost_usd": 0.00511,
+            "t_start": 1195816.809057
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 159.2,
-            "speech_end_to_verified_ms": 2087.3,
+            "speech_end_to_first_action_ms": 157.3,
+            "speech_end_to_verified_ms": 2091.0,
             "tool_turn_overhead_ms": 25.8,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2781,15 +2784,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2087.3,
+            "total_chain_ms": 2091.0,
             "total_tokens": 705,
-            "cost_usd": 0.00506,
-            "t_start": 1194263.962366291
+            "cost_usd": 0.00507,
+            "t_start": 1195818.977673
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 138.2,
-            "speech_end_to_verified_ms": 2088.9,
+            "speech_end_to_first_action_ms": 146.9,
+            "speech_end_to_verified_ms": 2089.2,
             "tool_turn_overhead_ms": 24.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2797,15 +2800,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2088.9,
+            "total_chain_ms": 2089.2,
             "total_tokens": 705,
-            "cost_usd": 0.00507,
-            "t_start": 1194266.102542666
+            "cost_usd": 0.00506,
+            "t_start": 1195821.123735375
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 145.5,
-            "speech_end_to_verified_ms": 2108.5,
+            "speech_end_to_first_action_ms": 146.1,
+            "speech_end_to_verified_ms": 2108.9,
             "tool_turn_overhead_ms": 29.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2813,15 +2816,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2108.5,
+            "total_chain_ms": 2108.9,
             "total_tokens": 705,
             "cost_usd": 0.0051,
-            "t_start": 1194268.245360625
+            "t_start": 1195823.261900833
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 154.4,
-            "speech_end_to_verified_ms": 2089.7,
+            "speech_end_to_first_action_ms": 152.7,
+            "speech_end_to_verified_ms": 2098.6,
             "tool_turn_overhead_ms": 26.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2829,10 +2832,10 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 1000.0,
-            "total_chain_ms": 2089.7,
+            "total_chain_ms": 2098.6,
             "total_tokens": 705,
-            "cost_usd": 0.00507,
-            "t_start": 1194270.40666
+            "cost_usd": 0.00508,
+            "t_start": 1195825.425200875
           }
         ]
       },
@@ -2841,20 +2844,20 @@
           "runs": 10,
           "success_rate": 1.0,
           "p50": {
-            "speech_end_to_first_action_ms": 190.4,
-            "speech_end_to_verified_ms": 634.4,
+            "speech_end_to_first_action_ms": 232.2,
+            "speech_end_to_verified_ms": 2178.1,
             "tool_turn_overhead_ms": 26.9,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 634.4
+            "total_chain_ms": 2178.1
           },
           "p95": {
-            "speech_end_to_first_action_ms": 202.1,
-            "speech_end_to_verified_ms": 647.9,
+            "speech_end_to_first_action_ms": 248.3,
+            "speech_end_to_verified_ms": 2188.2,
             "tool_turn_overhead_ms": 29.1,
             "barge_in_flush_ms": null,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 647.9
+            "total_chain_ms": 2188.2
           },
           "stale_action_bleed_count": 0,
           "async_notes_delivered": 0,
@@ -2866,8 +2869,8 @@
         "runs": [
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 186.4,
-            "speech_end_to_verified_ms": 651.5,
+            "speech_end_to_first_action_ms": 225.4,
+            "speech_end_to_verified_ms": 2187.0,
             "tool_turn_overhead_ms": 29.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2875,15 +2878,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 651.5,
+            "total_chain_ms": 2187.0,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194272.548856833
+            "t_start": 1195827.577429833
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 203.7,
-            "speech_end_to_verified_ms": 640.8,
+            "speech_end_to_first_action_ms": 244.3,
+            "speech_end_to_verified_ms": 2180.1,
             "tool_turn_overhead_ms": 28.5,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2891,15 +2894,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 640.8,
+            "total_chain_ms": 2180.1,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194273.250000208
+            "t_start": 1195829.815502291
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 175.6,
-            "speech_end_to_verified_ms": 630.2,
+            "speech_end_to_first_action_ms": 213.2,
+            "speech_end_to_verified_ms": 2171.2,
             "tool_turn_overhead_ms": 25.7,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2907,15 +2910,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 630.2,
+            "total_chain_ms": 2171.2,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194273.940777833
+            "t_start": 1195832.049027666
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 196.3,
-            "speech_end_to_verified_ms": 638.0,
+            "speech_end_to_first_action_ms": 239.0,
+            "speech_end_to_verified_ms": 2176.6,
             "tool_turn_overhead_ms": 27.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2923,15 +2926,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 638.0,
+            "total_chain_ms": 2176.6,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194274.623398375
+            "t_start": 1195834.274497791
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 200.1,
-            "speech_end_to_verified_ms": 630.8,
+            "speech_end_to_first_action_ms": 251.5,
+            "speech_end_to_verified_ms": 2179.5,
             "tool_turn_overhead_ms": 26.4,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2939,15 +2942,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 630.8,
+            "total_chain_ms": 2179.5,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194275.311964583
+            "t_start": 1195836.505346583
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 185.5,
-            "speech_end_to_verified_ms": 624.2,
+            "speech_end_to_first_action_ms": 218.8,
+            "speech_end_to_verified_ms": 2163.6,
             "tool_turn_overhead_ms": 25.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2955,15 +2958,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 624.2,
+            "total_chain_ms": 2163.6,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194275.996120791
+            "t_start": 1195838.731674083
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 200.0,
-            "speech_end_to_verified_ms": 643.0,
+            "speech_end_to_first_action_ms": 241.6,
+            "speech_end_to_verified_ms": 2186.1,
             "tool_turn_overhead_ms": 29.2,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2971,15 +2974,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 643.0,
+            "total_chain_ms": 2186.1,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194276.675517333
+            "t_start": 1195840.950318208
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 194.3,
-            "speech_end_to_verified_ms": 643.4,
+            "speech_end_to_first_action_ms": 239.8,
+            "speech_end_to_verified_ms": 2189.1,
             "tool_turn_overhead_ms": 29.0,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -2987,15 +2990,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 643.4,
+            "total_chain_ms": 2189.1,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194277.369910125
+            "t_start": 1195843.18768175
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 180.3,
-            "speech_end_to_verified_ms": 621.3,
+            "speech_end_to_first_action_ms": 218.5,
+            "speech_end_to_verified_ms": 2158.3,
             "tool_turn_overhead_ms": 24.9,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -3003,15 +3006,15 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 621.3,
+            "total_chain_ms": 2158.3,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194278.065594833
+            "t_start": 1195845.426404083
           },
           {
             "ok": true,
-            "speech_end_to_first_action_ms": 176.7,
-            "speech_end_to_verified_ms": 622.0,
+            "speech_end_to_first_action_ms": 221.0,
+            "speech_end_to_verified_ms": 2166.7,
             "tool_turn_overhead_ms": 24.3,
             "barge_in_flush_ms": null,
             "stale_action_bleed_count": 0,
@@ -3019,10 +3022,10 @@
             "async_notes_dropped": 0,
             "stream_continuity": 1.0,
             "frame_to_tool_ms": 500.0,
-            "total_chain_ms": 622.0,
+            "total_chain_ms": 2166.7,
             "total_tokens": 725,
             "cost_usd": 0.0,
-            "t_start": 1194278.739323125
+            "t_start": 1195847.639746291
           }
         ]
       }
@@ -3036,17 +3039,17 @@
     },
     "baseline-live-openai": {
       "overall_success_rate": 0.75,
-      "avg_total_tokens": 2108.1,
-      "avg_cost_usd": 0.03065
+      "avg_total_tokens": 2089.5,
+      "avg_cost_usd": 0.030396
     },
     "baseline-live-gemini-duplex": {
       "overall_success_rate": 0.5,
       "avg_total_tokens": 435.0,
-      "avg_cost_usd": 0.00254
+      "avg_cost_usd": 0.002545
     },
     "enhanced-minicpm-o5": {
       "overall_success_rate": 1.0,
-      "avg_total_tokens": 630.5,
+      "avg_total_tokens": 515.0,
       "avg_cost_usd": 0.0
     }
   },
@@ -3055,17 +3058,17 @@
     "rest": {
       "model": "MiniCPM-V-4.7-35B-A3B",
       "ok": true,
-      "ttfb_ms": 594.5,
-      "total_ms": 596.1,
+      "ttfb_ms": 624.6,
+      "total_ms": 630.7,
       "input_tokens": 812,
       "output_tokens": 2
     },
     "realtime_ws": {
       "model": "minicpm-o5-realtime",
       "ok": true,
-      "handshake_ms": 554.8,
-      "first_text_ms": 3259.3,
-      "first_audio_ms": 1399.4,
+      "handshake_ms": 614.2,
+      "first_text_ms": 3257.6,
+      "first_audio_ms": 1401.5,
       "tool_calls": 1
     }
   }

@@ -521,7 +521,8 @@ class MiniCPMRealtimeBackend:
         # while never emitting an empty pre-audio Unit ahead of send_audio().
         if not self._audio_buf:
             with suppress(TimeoutError):
-                await asyncio.wait_for(self._audio_ready.wait(), timeout=self.unit_s)
+                async with asyncio.timeout(self.unit_s):
+                    await self._audio_ready.wait()
         if self._closed or self._ws is None:
             return
         if self._audio_buf and len(self._audio_buf) < unit_bytes and self._first_unit_coalesce_s > 0:

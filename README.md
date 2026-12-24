@@ -249,9 +249,9 @@ Live mode keeps one realtime multimodal model connected: it hears you continuous
 
 Freefall integrates ModelBest's **MiniCPM-o 5.5** (`minicpm-o5-realtime`) over the native MAP Realtime v5 WebSocket protocol (`wss://api.modelbest.cn/v1/realtime?mode=video&model=minicpm-o5-realtime`) directly over `websockets` (zero vendor SDKs), paired with `modelbest:MiniCPM-V-4.7-35B-A3B` (`NORM1000`) for REST planning, `freefall doctor --ping`, and visual grounding:
 
-- **Time-division multiplexed (TDM) audio + video**: Synchronized 16 kHz Float32LE audio + downscaled screen JPEG `input.append` Units with audio-gated fast first-Unit dispatch and `burst_fps = 2.0` post-action screen freshness.
+- **Time-division multiplexed (TDM) audio + video**: Synchronized 16 kHz Float32LE audio + downscaled screen JPEG `input.append` Units (`unit_s = 1.0 s`) with audio-gated fast first-Unit dispatch (`first_unit_coalesce_s = 0.08 s`) and `burst_fps = 2.0` post-action screen capture.
 - **Zero-halt tools & async mid-stream notes**: `input.tool_result` feeds tool results back without `response.create` turn stalls, and `input.standalone_event` delivers background delegated task completions (`task(op="delegate")`) mid-conversation.
-- **Immediate debounced barge-in**: Opt-in client-side duplex VAD (`local_barge_in = True`) flushes `VoicePlayer` and cancels in-flight tools in <20 ms upon speech onset without false backchannel interruptions on `GeminiInteractionsBackend`.
+- **Immediate debounced barge-in**: Opt-in client-side duplex VAD (`local_barge_in = True`) flushes `VoicePlayer` and cancels in-flight tools in ~43 ms (two real-time 40 ms chunks) upon speech onset without false backchannel interruptions on `GeminiInteractionsBackend`.
 
 **macOS & CLI Setup:**
 1. Obtain a ModelBest API key (`MODELBEST_API_KEY`) from `platform.modelbest.cn`.
@@ -260,16 +260,18 @@ Freefall integrates ModelBest's **MiniCPM-o 5.5** (`minicpm-o5-realtime`) over t
 
 **Comparative Benchmark Summary (`scripts/bench_minicpm.py --mode offline --runs 10 --seed 42`):**
 
-All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms`), token rate (`90 tok/s`), and tool-planning latency (`55 ms`) per seed, isolating strictly architectural protocol mechanics:
+All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms`), token rate (`90 tok/s`), and tool-planning latency (`55 ms`) per seed, with real-time `40 ms` audio chunks (`CHUNK_S = 0.04 s`), production MiniCPM defaults (`DEFAULT_UNIT_S = 1.0 s`, `DEFAULT_FIRST_UNIT_COALESCE_S = 0.08 s`), and content-deduplicated frame tracking in `SimLiveSocket`:
 
 | System | Multi-Step Verified p50 | Barge-In Flush p50 / Bleed | Async Notes Delivered | Rapid 3-Step Chain p50 | Overall Success |
 |---|---:|---:|---:|---:|---:|
-| `baseline-planner` | 627.4 ms | - / 10 bleed | 0/10 | 798.3 ms | 50% |
-| `baseline-live-openai` | 638.2 ms | 122.7 ms / 10 bleed | 10/10 | 1003.8 ms | 75% |
-| `baseline-live-gemini-duplex` | 334.5 ms | 342.4 ms / 10 bleed | 0/10 (`send_text` dropped) | 2096.1 ms | 50% |
-| `enhanced-minicpm-o5` | **380.9 ms** | **16.2 ms / 0 bleed** | **10/10** | **634.4 ms** | **100%** |
+| `baseline-planner` | 623.5 ms | - / 10 bleed | 0/10 | **806.8 ms** | 50% |
+| `baseline-live-openai` | 644.0 ms | 122.9 ms / 10 bleed | 10/10 | 1020.5 ms | 75% |
+| `baseline-live-gemini-duplex` | **335.3 ms** | 343.8 ms / 10 bleed | 0/10 (`send_text` dropped) | 2102.7 ms | 50% |
+| `enhanced-minicpm-o5` | 416.4 ms | **43.1 ms / 0 bleed** | **10/10** | 2178.1 ms | **100%** |
 
-On live ModelBest endpoints (`MODELBEST_API_KEY` in-memory probe, redacted): REST `MiniCPM-V-4.7-35B-A3B` answered in `594.5 ms` TTFB (`596.1 ms` total), and Realtime WS `minicpm-o5-realtime` completed handshake in `554.8 ms` with `first_audio_ms = 1399.4 ms` and native tool execution. Full tables and methodology: [benchmarks/MINICPM_BENCHMARK.md](benchmarks/MINICPM_BENCHMARK.md).
+Trade-off note: on multi-step `rapid_ui_chain`, `enhanced-minicpm-o5` captures changed UI frames at `500 ms` (`burst_fps=2.0`) while MAP v5 quantizes wire delivery onto `1.0 s` TDM Units (`2178.1 ms` vs `baseline-planner` `806.8 ms` / `OpenAI` `1020.5 ms` at `2.5 fps`), trading sub-second frame-chain cadence for `100%` overall success, `0` stale bleed, `43.1 ms` barge-in flush, `10/10` async note delivery, and `515.0` avg tokens/run (vs `2089.5` on `baseline-live-openai`).
+
+On live ModelBest endpoints (`MODELBEST_API_KEY` in-memory probe, redacted): REST `MiniCPM-V-4.7-35B-A3B` answered in `624.6 ms` TTFB (`630.7 ms` total), and Realtime WS `minicpm-o5-realtime` completed handshake in `614.2 ms` with `first_audio_ms = 1401.5 ms` and native tool execution. Full tables and methodology: [benchmarks/minicpm/MINICPM_BENCHMARK.md](benchmarks/minicpm/MINICPM_BENCHMARK.md).
 
 > **Upstream PR readiness:** Core ModelBest REST + MAP Realtime v5 support and macOS/Rust parity live on clean branch `feat/minicpm-o5-provider` (`UPSTREAM_PR.md`) separately from this showcase benchmark & enhancement layer.
 

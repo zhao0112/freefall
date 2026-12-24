@@ -1,6 +1,6 @@
 # Upstream Pull Request Draft: ModelBest Provider & MiniCPM-o 5.5 Native Full-Duplex Live Backend
 
-- **Source Branch**: `feat/minicpm-o5-provider` (`888ebda`, cleanly branched from upstream `main` `75d63e7`)
+- **Source Branch**: `feat/minicpm-o5-provider` (`5056100`, cleanly branched from upstream `main` `75d63e7`)
 - **Target**: `walidboulanouar/freefall:main`
 - **PR Title**: `feat: add ModelBest provider and MiniCPM-o 5.5 full-duplex live engine`
 
