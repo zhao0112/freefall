@@ -38,6 +38,7 @@ import asyncio
 import base64
 import io
 import json
+import math
 import os
 import ssl
 import subprocess
@@ -111,7 +112,7 @@ def f32le_to_pcm16(raw: bytes) -> bytes:
         floats.byteswap()
     out = array.array(
         "h",
-        (max(-32768, min(32767, int(round((0.0 if v != v else v) * 32767.0)))) for v in floats),
+        (max(-32768, min(32767, int(round((0.0 if not math.isfinite(v) else v) * 32767.0)))) for v in floats),
     )
     if sys.byteorder != "little":
         out.byteswap()
