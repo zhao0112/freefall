@@ -84,7 +84,7 @@ class Connector:
 def test_backend_duplex_barge_in_and_burst_capabilities():
     mb = mc.MiniCPMRealtimeBackend("minicpm-o5-realtime", api_key=KEY)
     assert mb.local_barge_in is True
-    assert mb.burst_fps == 2.0
+    assert mb.burst_fps == 6.0
 
     gb = ia.GeminiInteractionsBackend("gemini-live-duplex-1", api_key=KEY)
     assert getattr(gb, "local_barge_in", False) is False
@@ -124,7 +124,7 @@ def test_audio_gated_fast_first_unit_without_full_one_second_sleep(monkeypatch):
         assert len(first["video_frames"]) == 1
         floats = array.array("f")
         floats.frombytes(base64.b64decode(first["audio_base64"]))
-        assert len(floats) == 16000
+        assert len(floats) == 3200  # 0.20 s reactive min unit (no 920 ms fake silence gap)
         assert max(abs(x) for x in floats[:640]) > 0.1
 
     asyncio.run(run())
@@ -453,5 +453,108 @@ def test_live_metrics_latency_and_dropped_text_tracking():
             assert drop_agent.summary()["dropped_text"] == 1
         finally:
             await drop_agent.close()
+
+    asyncio.run(run())
+
+
+def test_post_tool_reactive_flush_wakes_unit_pump_immediately_on_changed_frame():
+    async def run():
+        sock = FakeMapSocket()
+        b = mc.MiniCPMRealtimeBackend(
+            "minicpm-o5-realtime",
+            api_key=KEY,
+            unit_s=1.0,
+            first_unit_coalesce_s=0.02,
+            connector=Connector(sock),
+        )
+        await b.connect("sys", TOOLS)
+        try:
+            await b.send_frame(make_jpeg_frame(320, 200, seq=1))
+            await b.send_audio(pcm16(960, 8000), 24000)
+            for _ in range(30):
+                if b.units_sent >= 1:
+                    break
+                await asyncio.sleep(0.01)
+            assert b.units_sent == 1
+
+            # Simulate `act` completing and a changed UI frame arriving right after:
+            # pump must wake in well under 250 ms instead of sleeping the 1.0 s cycle.
+            t_tool = time.monotonic()
+            await b.send_tool_result("tc_1", "act", {"ok": True, "done": ["click 10 10 (ok)"]})
+            buf = BytesIO()
+            Image.new("RGB", (320, 200), (200, 40, 60)).save(buf, "JPEG", quality=75)
+            changed_frame = Frame(buf.getvalue(), 320, 200, 2.0, seq=2)
+            await b.send_frame(changed_frame)
+            for _ in range(30):
+                if b.units_sent >= 2:
+                    break
+                await asyncio.sleep(0.01)
+            wake_ms = (time.monotonic() - t_tool) * 1000
+        finally:
+            await b.close()
+
+        assert b.units_sent >= 2
+        assert wake_ms < 250.0
+        appends = [m for m in sock.sent if m["type"] == "input.append"]
+        assert appends[1]["input"]["video_frames"][0] != appends[0]["input"]["video_frames"][0]
+
+    asyncio.run(run())
+
+
+def test_mid_sentence_proactive_tool_survives_same_utterance_and_trailing_role_folds():
+    async def run():
+        release = asyncio.Event()
+        sock = FakeMapSocket()
+        mb = mc.MiniCPMRealtimeBackend("minicpm-o5-realtime", api_key=KEY, unit_s=0.5, connector=Connector(sock))
+        agent, s, started = _make_agent(mb, release_tool=release)
+        # Restore real _resolve_line with a stubbed resolver to verify trailing role folding
+        agent._resolve_line = LiveAgent._resolve_line.__get__(agent, LiveAgent)
+        from freefall.live.resolve import Found
+
+        seen_targets: list[str] = []
+
+        async def fake_find(desc: str, wait_s: float = 0.0):
+            seen_targets.append(desc)
+            return Found(120, 80, desc, "ax", 1.0)
+
+        agent.resolver.find = fake_find  # type: ignore[method-assign]
+        s.ring.push(make_jpeg_frame(320, 200))
+        await agent.start()
+        try:
+            loud = pcm16(960, 12000)
+            # User begins speaking Clause 1
+            agent.feed_audio(loud)
+            agent.feed_audio(loud)
+            await _settle()
+
+            # Model acts proactively mid-sentence (`click @"Search" button` with trailing `button`)
+            sock.q.put_nowait(
+                json.dumps(
+                    {
+                        "type": "response.tool_call.done",
+                        "tool_call_id": "tc_proactive",
+                        "call": {"name": "act", "arguments": json.dumps({"lines": ['click @"Search" button']})},
+                    }
+                )
+            )
+            await asyncio.wait_for(started.wait(), timeout=1.0)
+            assert seen_targets == ["Search button"]
+
+            # User continues Clause 2 of the SAME sentence (silent agent): must NOT self-cancel tc_proactive
+            agent.feed_audio(loud)
+            agent.feed_audio(loud)
+            agent.feed_audio(loud)
+            await _settle()
+            assert agent.metrics.interrupts == 0
+
+            release.set()
+            await _settle()
+            res = next(
+                m for m in sock.sent if m.get("type") == "input.tool_result" and m.get("tool_call_id") == "tc_proactive"
+            )
+            assert json.loads(res["content"])["ok"] is True
+        finally:
+            release.set()
+            await agent.close()
 
     asyncio.run(run())

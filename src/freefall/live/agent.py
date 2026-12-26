@@ -128,6 +128,13 @@ TOOLS = [
 
 _VERB = re.compile(r"^\s*(?:[-*•>]+\s*|\d+[.)]\s+|`+)?([A-Za-z_]+)\b")
 REF = re.compile(r'(?:(?<=^)|(?<=[\s(,]))@(?:"([^"]+)"|\'([^\']+)\'|(t\d+)\b)')
+# Models often write `click @"Search" button` instead of `click @"Search button"`;
+# fold trailing bare UI role nouns into the target description so `parse_line`
+# never rejects them as unknown click options and `Resolver` gets the role hint.
+_TRAILING_ROLE = re.compile(
+    r'(@(?:"[^"]+"|\'[^\']+\'))\s+(button|btn|field|textfield|input|box|link|tab|item|icon|menu|checkbox|toggle|row|result)\b',
+    re.I,
+)
 # Lines whose @"target" / @tN become coordinates: pointer actions, and
 # Guide's `point` (it shows a place, never acts), whose target is only the
 # word right after it: `point "instruction"` is text and stays verbatim.
@@ -329,6 +336,9 @@ class LiveAgent:
         self.barge_in_chunks = max(1, int(barge_in_chunks))
         self.barge_in_threshold = float(barge_in_threshold)
         self._barge_in_streak = 0
+        self._user_utterance_id = 0
+        self._last_barged_utterance_id = -1
+        self._tool_utterance: dict[str, int] = {}
         self._agent_active = False
 
     # ---------------------------------------------------------------- lifecycle
@@ -372,28 +382,41 @@ class LiveAgent:
     # ------------------------------------------------------------------- pumps
     async def _audio(self) -> None:
         local_barge = self.duplex and getattr(self.backend, "local_barge_in", False)
+        utterance_gap_s = 0.24
         while True:
             pcm = await self.audio_q.get()
             if pcm is None:
                 return
             self.metrics.audio_s += len(pcm) / 2 / 24000
             now = self.s.clock.now()
-            if voiced(pcm):
+            is_voiced = voiced(pcm, threshold=self.barge_in_threshold if local_barge else 0.01)
+            if is_voiced or voiced(pcm):
+                was_playing = now < self.playing_until + PLAYBACK_SLACK_S
+                gap_s = utterance_gap_s if was_playing else 0.75
+                if now - self.last_voice_t >= gap_s:
+                    self._user_utterance_id += 1
                 self.last_voice_t = now
             if local_barge:
-                active_output = now < self.playing_until + PLAYBACK_SLACK_S or any(
-                    not t.done() for t in self._tool_tasks.values()
+                cancellable_tool = any(
+                    not t.done() and self._tool_utterance.get(cid, -1) != self._user_utterance_id
+                    for cid, t in self._tool_tasks.items()
                 )
-                if active_output and voiced(pcm, threshold=self.barge_in_threshold):
+                active_output = now < self.playing_until + PLAYBACK_SLACK_S or cancellable_tool
+                if (
+                    active_output
+                    and is_voiced
+                    and self._last_barged_utterance_id != self._user_utterance_id
+                ):
                     self._barge_in_streak += 1
                     if self._barge_in_streak >= self.barge_in_chunks:
                         self._barge_in_streak = 0
+                        self._last_barged_utterance_id = self._user_utterance_id
                         self.user_text = ""
                         self.heard_stop = False
                         self.metrics.speech_events.append((now, True))
-                        await self._barge_in(onset_t=now)
+                        await self._barge_in(onset_t=now, keep_utterance=self._user_utterance_id)
                         await self.s.emit("live.activity", who="user", active=True)
-                else:
+                elif not is_voiced:
                     self._barge_in_streak = 0
             await self.backend.send_audio(pcm, 24000)
 
@@ -500,12 +523,15 @@ class LiveAgent:
             self.tasks.add(t)
             if ev.call_id:
                 self._tool_tasks[ev.call_id] = t
+                if s.clock.now() - self.last_voice_t < 0.75:
+                    self._tool_utterance[ev.call_id] = self._user_utterance_id
 
             def _done(task: asyncio.Task, cid: str = ev.call_id) -> None:
                 self.tasks.discard(task)
                 if cid:
                     self._cancelled_calls.discard(cid)
                     self._barged.discard(cid)
+                    self._tool_utterance.pop(cid, None)
                     # Cancelled before it answered: still never run again.
                     self._answered.setdefault(cid, {"ok": False, "error": "cancelled"})
                     if self._tool_tasks.get(cid) is task:
@@ -574,7 +600,7 @@ class LiveAgent:
         elif ev.kind == "error":
             self.metrics.errors.append(ev.text[:200])
 
-    async def _barge_in(self, *, onset_t: float | None = None) -> None:
+    async def _barge_in(self, *, onset_t: float | None = None, keep_utterance: int | None = None) -> None:
         """The user started talking on a full-duplex backend, which sends no
         `interrupted` and cancels nothing itself: tool calls still running
         stop before their next line and answer that the user talked over
@@ -584,6 +610,8 @@ class LiveAgent:
         cancelled_any = False
         for cid, task in list(self._tool_tasks.items()):
             if not task.done():
+                if keep_utterance is not None and self._tool_utterance.get(cid) == keep_utterance:
+                    continue
                 self._barged.add(cid)
                 task.cancel()
                 cancelled_any = True
@@ -680,6 +708,8 @@ class LiveAgent:
         m_verb = _VERB.match(line)
         verb = VERB_ALIASES.get(m_verb.group(1).lower(), m_verb.group(1).lower()) if m_verb else ""
         resolved = line
+        if verb in POINTER and _TRAILING_ROLE.search(resolved):
+            resolved = _TRAILING_ROLE.sub(lambda m: f'{m.group(1)[:-1]} {m.group(2)}{m.group(1)[-1]}', resolved)
         if verb in REF_VERBS and REF.search(resolved):
             parts: list[str] = []
             pos = 0
@@ -807,6 +837,8 @@ class LiveAgent:
         return {"ok": not failed, "done": out}
 
     async def tool_check(self, question: str = "") -> dict:
+        if self.decider is None:
+            return {"ok": False, "error": "verifier not configured; inspect the screen directly"}
         if self.last_act_t is not None:
             # look at a frame taken after the last action
             await self.s.ring.wait_for(lambda f: f.t > self.last_act_t + 0.15, timeout=1.2)

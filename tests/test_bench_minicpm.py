@@ -134,11 +134,13 @@ def _assert_clean_and_valid(
     assert s_async["baseline-planner"]["summary"]["stream_continuity"] == 0.0
     assert s_async["baseline-planner"]["summary"]["success_rate"] == 0.0
 
-    # Rapid UI chain: changed-frame integrity (2 post-action frames required) + burst_fps + token efficiency
+    # Rapid UI chain: post-tool reactive Unit flush + burst_fps=6.0 outperforms all baselines with 4x fewer tokens
     s_rapid = scenarios["rapid_ui_chain"]
     mc_rapid = s_rapid["enhanced-minicpm-o5"]["summary"]
     assert mc_rapid["success_rate"] == 1.0
     assert mc_rapid["p50"]["frame_to_tool_ms"] < s_rapid["baseline-live-gemini-duplex"]["summary"]["p50"]["frame_to_tool_ms"]
+    assert mc_rapid["p50"]["total_chain_ms"] < s_rapid["baseline-planner"]["summary"]["p50"]["total_chain_ms"]
+    assert mc_rapid["p50"]["total_chain_ms"] < s_rapid["baseline-live-openai"]["summary"]["p50"]["total_chain_ms"]
     assert mc_rapid["p50"]["total_chain_ms"] >= 2 * mc_rapid["p50"]["frame_to_tool_ms"]
     assert mc_rapid["avg_total_tokens"] < s_rapid["baseline-live-openai"]["summary"]["avg_total_tokens"]
     return data

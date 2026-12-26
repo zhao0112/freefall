@@ -58,6 +58,7 @@ from ..config import ws_proxy
 from ..providers.base import ProviderError
 from ..redact import redact
 from ..types import Frame, ToolSpec
+from .agent import voiced
 from .base import LiveEvent, Usage, resample_pcm16
 from .interactions import MAX_EDGE, fit_frame
 
@@ -67,6 +68,8 @@ IN_RATE = 16_000
 OUT_RATE = 24_000
 DEFAULT_UNIT_S = 1.0
 DEFAULT_FIRST_UNIT_COALESCE_S = 0.08
+DEFAULT_MIN_UNIT_S = 0.20
+DEFAULT_SPEECH_PAUSE_S = 0.16
 MAX_AUDIO_BUFFER_S = 4.0
 
 
@@ -293,7 +296,7 @@ def usage_from(u: dict[str, Any]) -> Usage:
 
 class MiniCPMRealtimeBackend:
     max_fps = 1.0
-    burst_fps = 2.0
+    burst_fps = 6.0
     audio_rate = IN_RATE
     prefers_crops = False  # video stream expects whole screen frames
     full_duplex = True
@@ -359,8 +362,15 @@ class MiniCPMRealtimeBackend:
         self._unit_task: asyncio.Task | None = None
         self._frame_ready = asyncio.Event()
         self._audio_ready = asyncio.Event()
+        self._wake_pump = asyncio.Event()
+        self._reactive_flush = False
+        self._awaiting_post_tool_frame = False
         self._audio_buf = bytearray()
         self._latest_frame_b64: str | None = None
+        self._last_sent_frame_b64: str | None = None
+        self._last_audio_at = -1e9
+        self._last_voiced_at = -1e9
+        self._min_unit_s = min(DEFAULT_MIN_UNIT_S, self.unit_s)
         self._seq = 0
         self._closed = False
         self.session_id = ""
@@ -385,8 +395,14 @@ class MiniCPMRealtimeBackend:
         self._seq = 0
         self._audio_buf.clear()
         self._latest_frame_b64 = None
+        self._last_sent_frame_b64 = None
+        self._reactive_flush = False
+        self._awaiting_post_tool_frame = False
+        self._last_audio_at = -1e9
+        self._last_voiced_at = -1e9
         self._frame_ready.clear()
         self._audio_ready.clear()
+        self._wake_pump.clear()
 
         tts_b64 = self._tts_wav_b64
         if tts_b64 is None and (self.speak or self._tts_wav_path or os.environ.get("MINICPM_TTS_WAV")):
@@ -485,40 +501,79 @@ class MiniCPMRealtimeBackend:
             await self._ws.send(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     async def send_audio(self, pcm: bytes, rate: int) -> None:
-        """Buffer incoming mic PCM16LE as 16 kHz Float32LE for the 1 s Unit muxer."""
+        """Buffer incoming mic PCM16LE as 16 kHz Float32LE for the Unit muxer."""
         if not pcm or self._closed:
             return
+        now = self._clock()
+        self._last_audio_at = now
         pcm16_16k = resample_pcm16(pcm, rate, IN_RATE)
+        if voiced(pcm16_16k):
+            self._last_voiced_at = now
         f32 = pcm16_to_f32le(pcm16_16k)
         self._audio_buf.extend(f32)
         max_bytes = int(IN_RATE * MAX_AUDIO_BUFFER_S) * 4
         if len(self._audio_buf) > max_bytes:
             del self._audio_buf[: len(self._audio_buf) - max_bytes]
         self._audio_ready.set()
+        unit_bytes = max(4, int(round(IN_RATE * self.unit_s)) * 4)
+        if len(self._audio_buf) >= unit_bytes:
+            self._wake_pump.set()
 
     async def send_frame(self, frame: Frame, note: str = "") -> bool:
-        """Cache the latest downscaled screen JPEG for synchronized Unit delivery."""
+        """Cache the latest downscaled screen JPEG and wake immediately on post-tool UI change."""
         if self._closed:
             return False
         jpeg = fit_frame(frame, MAX_EDGE)
-        self._latest_frame_b64 = base64.b64encode(jpeg).decode("ascii")
+        b64 = base64.b64encode(jpeg).decode("ascii")
+        changed = b64 != self._last_sent_frame_b64
+        self._latest_frame_b64 = b64
         self._frame_ready.set()
         self.frames_sent += 1
+        if self._awaiting_post_tool_frame and changed:
+            self._awaiting_post_tool_frame = False
+            self._reactive_flush = True
+            self._wake_pump.set()
         return True
 
+    def _speech_still_flowing(self, unit_bytes: int) -> bool:
+        """True when partial (<1 s) voiced speech is actively arriving from the mic.
+
+        Never pad 900 ms of artificial zero-silence onto the first 80 ms syllable
+        of an ongoing utterance; wait either for a full 1.0 s contiguous speech
+        block or for a natural speech pause / stream gap.
+        """
+        if not self._audio_buf or len(self._audio_buf) >= unit_bytes:
+            return False
+        now = self._clock()
+        stream_active = (now - self._last_audio_at) < max(0.06, self._first_unit_coalesce_s)
+        recently_voiced = (now - self._last_voiced_at) < DEFAULT_SPEECH_PAUSE_S
+        return stream_active and recently_voiced
+
     async def _unit_pump(self) -> None:
-        """Emit one synchronized (16 kHz Float32 audio + latest screen JPEG) Unit per `unit_s`."""
+        """Emit synchronized (16 kHz Float32 audio + latest screen JPEG) Units.
+
+        - Steady state (idle / continuous speech): 1.0 s Units (`unit_s`) to keep
+          vision token usage low and preserve unbroken 1.0 s speech waveforms.
+        - End-of-utterance tail: flushes sub-second buffered speech once the user
+          pauses (`_speech_still_flowing` becomes False), padding only to
+          `_min_unit_s` (0.20 s) rather than injecting 0.9 s of fake silence
+          into active speech.
+        - Post-tool reactive visual reflex: after `send_tool_result` arms
+          `_awaiting_post_tool_frame`, the first changed screen frame wakes the
+          pump immediately (`_reactive_flush`) and dispatches a compact sub-second
+          Unit (`>= _min_unit_s`) so multi-step UI chains do not wait 1.0 s per click.
+        """
         unit_bytes = max(4, int(round(IN_RATE * self.unit_s)) * 4)
+        min_bytes = min(unit_bytes, max(4, int(round(IN_RATE * self._min_unit_s)) * 4))
         if self.mode == "video":
             await self._frame_ready.wait()
-            # Drop stale pre-frame audio beyond one unit so audio and screen stay aligned.
             if len(self._audio_buf) > unit_bytes:
                 del self._audio_buf[: len(self._audio_buf) - unit_bytes]
         if self._closed or self._ws is None:
             return
 
-        # Audio-gated fast first Unit: avoid waiting a full 1.0 s once opening audio arrives,
-        # while never emitting an empty pre-audio Unit ahead of send_audio().
+        # Opening unit: wait up to `unit_s` for initial audio, then wait while
+        # active voiced speech is still filling the first 1.0 s block.
         if not self._audio_buf:
             with suppress(TimeoutError):
                 async with asyncio.timeout(self.unit_s):
@@ -527,35 +582,69 @@ class MiniCPMRealtimeBackend:
             return
         if self._audio_buf and len(self._audio_buf) < unit_bytes and self._first_unit_coalesce_s > 0:
             await asyncio.sleep(self._first_unit_coalesce_s)
+        while not self._closed and self._ws is not None and self._speech_still_flowing(unit_bytes):
+            await asyncio.sleep(0.04)
         if self._closed or self._ws is None:
             return
 
         next_tick = self._clock()
         first_unit = True
         while not self._closed and self._ws is not None:
+            reactive = False
             if first_unit:
                 first_unit = False
+                reactive = len(self._audio_buf) < unit_bytes and bool(self._audio_buf)
             else:
                 next_tick += self.unit_s
-                delay = next_tick - self._clock()
-                if delay > 0:
-                    await asyncio.sleep(delay)
-                else:
-                    next_tick = self._clock()
-            if self._closed or self._ws is None:
-                return
+                while not self._closed and self._ws is not None:
+                    if self._reactive_flush or len(self._audio_buf) >= unit_bytes:
+                        break
+                    if self._audio_buf and not self._speech_still_flowing(unit_bytes):
+                        break
+                    delay = next_tick - self._clock()
+                    if delay <= 0:
+                        break
+                    self._wake_pump.clear()
+                    if self._reactive_flush or len(self._audio_buf) >= unit_bytes:
+                        break
+                    with suppress(TimeoutError):
+                        async with asyncio.timeout(min(delay, 0.08)):
+                            await self._wake_pump.wait()
+
+                if self._closed or self._ws is None:
+                    return
+                # If woken by timer while voiced speech is mid-word (<1 s), let the 1 s block finish.
+                while (
+                    not self._closed
+                    and self._ws is not None
+                    and not self._reactive_flush
+                    and self._speech_still_flowing(unit_bytes)
+                ):
+                    await asyncio.sleep(0.04)
+                if self._closed or self._ws is None:
+                    return
+                reactive = self._reactive_flush or (0 < len(self._audio_buf) < unit_bytes)
+                self._reactive_flush = False
+                next_tick = self._clock()
 
             if len(self._audio_buf) >= unit_bytes:
                 chunk = bytes(self._audio_buf[:unit_bytes])
                 del self._audio_buf[:unit_bytes]
             elif self._audio_buf:
-                chunk = bytes(self._audio_buf) + bytes(unit_bytes - len(self._audio_buf))
+                raw_len = (len(self._audio_buf) // 4) * 4
+                target_len = max(min_bytes, raw_len) if reactive else unit_bytes
+                chunk = bytes(self._audio_buf[:raw_len])
                 self._audio_buf.clear()
+                if len(chunk) < target_len:
+                    chunk += bytes(target_len - len(chunk))
             else:
-                chunk = bytes(unit_bytes)  # IEEE-754 0.0f silence keepalive
+                target_len = min_bytes if reactive else unit_bytes
+                chunk = bytes(target_len)  # IEEE-754 0.0f silence keepalive
 
             audio_b64 = base64.b64encode(chunk).decode("ascii")
             frames = [self._latest_frame_b64] if (self.mode == "video" and self._latest_frame_b64) else None
+            if frames:
+                self._last_sent_frame_b64 = frames[-1]
             if self._o5_v5:
                 inp: dict[str, Any] = {
                     "input_id": f"input_{self._seq:06d}",
@@ -590,6 +679,8 @@ class MiniCPMRealtimeBackend:
     async def send_tool_result(self, call_id: str, name: str, result: dict) -> None:
         if not call_id or self._closed:
             return
+        if name in ("act", "find", "draw"):
+            self._awaiting_post_tool_frame = True
         await self._send(
             {
                 "type": "input.tool_result",
@@ -779,6 +870,7 @@ class MiniCPMRealtimeBackend:
         self._closed = True
         self._frame_ready.set()
         self._audio_ready.set()
+        self._wake_pump.set()
         if self._unit_task is not None:
             self._unit_task.cancel()
             await asyncio.gather(self._unit_task, return_exceptions=True)

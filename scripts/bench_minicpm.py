@@ -135,6 +135,11 @@ class MultiStepFixture:
         d.rectangle(BUTTON, fill=(55, 115, 240))
         d.text((BUTTON[0] + 40, BUTTON[1] + 16), "Search", fill=(255, 255, 255))
         d.text((40, 210), self.result, fill=(0, 0, 0))
+        if self.result == "Results for Jev" and not self.opened:
+            d.rectangle((40, 245, 220, 269), fill=(255, 255, 255), outline=(180, 190, 210))
+            d.text((48, 251), "Jev result 1", fill=(20, 40, 80))
+            d.rectangle((40, 275, 220, 299), fill=(255, 255, 255), outline=(180, 190, 210))
+            d.text((48, 281), "Jev result 2", fill=(20, 40, 80))
         if self.opened:
             d.text((40, 250), self.opened, fill=(20, 120, 40))
         if self.step >= 1:
@@ -1057,7 +1062,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         f"- **Mode**: `{report['mode']}` | **Runs per cell**: `{report['runs']}` | **Seed**: `{report['seed']}`",
         f"- **Machine**: `{report['machine']}`",
-        "- **Offline Fairness Invariant**: All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms` ±12%), token-generation rate (`90 tok/s`), tool-planning latency (`55 ms` ±12%), and UI execution (`12 ms`), isolating strictly architectural protocol mechanics (`server_vad` + `response.create` + `max_fps=0.5`/`burst_fps=2.5` vs `send_text` dropping + server-transcript barge-in + `max_fps=1.0` vs TDM `unit_s=1.0 s`, `first_unit_coalesce_s=0.08 s`, `input.tool_result`, `input.standalone_event`, opt-in `local_barge_in`, and `burst_fps=2.0`).",
+        "- **Offline Fairness Invariant**: All three live simulator backends (`baseline-live-openai`, `baseline-live-gemini-duplex`, `enhanced-minicpm-o5`) share identical base model TTFT (`140 ms` ±12%), token-generation rate (`90 tok/s`), tool-planning latency (`55 ms` ±12%), and UI execution (`12 ms`), isolating strictly architectural protocol mechanics (`server_vad` + `response.create` + `max_fps=0.5`/`burst_fps=2.5` vs `send_text` dropping + server-transcript barge-in + `max_fps=1.0` vs adaptive TDM `unit_s=1.0 s`, post-tool reactive sub-second flush `min_unit_s=0.20 s`, `first_unit_coalesce_s=0.08 s`, `input.tool_result`, `input.standalone_event`, utterance-aware `local_barge_in`, and `burst_fps=6.0`).",
         f"- **Simulator Parameters**: Real-time `CHUNK_S = {CHUNK_S:.2f} s` (40 ms audio chunk cadence in `barge_in_redirect`), production MiniCPM defaults (`DEFAULT_UNIT_S = 1.0 s`, `DEFAULT_FIRST_UNIT_COALESCE_S = 0.08 s`), and content-deduplicated frame detection in `SimLiveSocket` so repeated stale frames in periodic Units never advance fresh-frame counters.",
         "",
         "## Scenario Results (p50 / p95)",
